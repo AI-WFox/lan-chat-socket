@@ -154,11 +154,14 @@ so a large transfer never delays messages.
 ## Wireshark captures
 
 The capture of the session above is in [`docs/captures/lanchat.pcapng`](docs/captures/lanchat.pcapng).
+It was recorded with Wireshark 5.0 on a Windows 11 PC running both peers, on two interfaces at once:
+Wi-Fi (the broadcasts leaving for the LAN) and the Npcap loopback adapter (the TCP
+connections, which Windows keeps inside the host when both peers share it).
 
 | UDP presence broadcast | TCP three-way handshake | `MSG` frame inside TCP |
 |---|---|---|
 | <img src="docs/img/wireshark_udp_broadcast.png" width="280"> | <img src="docs/img/wireshark_tcp_handshake.png" width="280"> | <img src="docs/img/wireshark_tcp_msg.png" width="280"> |
-| `udp.port==9999` | `tcp.stream==0` | `tcp.len>0` |
+| `udp.port==9999` | `tcp.stream==0` | `tcp.stream==0`, frame 36 |
 
 The full analysis is in the [project report](docs/report/LAN_Chat_Report.pdf).
 

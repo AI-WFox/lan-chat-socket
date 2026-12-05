@@ -246,17 +246,17 @@ Each frame consists of one header line terminated by \code{\textbackslash n}; th
     \label{tab:frames}
     \renewcommand{\arraystretch}{1.3}
     \small
-    \begin{tabularx}{\textwidth}{|p{5.7cm}|p{2.5cm}|X|}
+    \begin{tabularx}{\textwidth}{|p{6.1cm}|>{\raggedright\arraybackslash}p{2.9cm}|X|}
         \hline
         \textbf{Frame} & \textbf{Direction} & \textbf{Meaning} \\
         \hline
         \code{HELLO|<name>|<port>|<kind>|0} & Both, first frame & Identifies the peer (name, listening port) and the purpose of the connection (\code{chat} or \code{file}) \\
         \hline
-        \code{MSG|<n>} + n byte & Both & One UTF-8 message; may contain any character, including \code{|} and newlines \\
+        \code{MSG|<n>} + $n$ bytes & Both & One UTF-8 message; may contain any character, including \code{|} and newlines \\
         \hline
         \code{BYE|0} & Both & Closes the conversation (\code{/leave}, \code{/quit}) \\
         \hline
-        \code{FILE|<filename>|<n>} + n byte & Sender $\rightarrow$ receiver & File name and binary content \\
+        \code{FILE|<filename>|<n>} + $n$ bytes & Sender $\rightarrow$ receiver & File name and binary content \\
         \hline
         \code{FILE\_OK|0} & Receiver $\rightarrow$ sender & File fully written \\
         \hline
@@ -277,26 +277,26 @@ The \code{FrameReader} class keeps an internal buffer: it calls \code{recv()} un
     ]
         \def\xa{0} \def\xb{10}
         \node[rectangle, rounded corners=3pt, draw=blue!60!black, fill=blue!5, minimum width=3.4cm, minimum height=0.8cm, font=\bfseries] at (\xa,0) {Quan (A) :5000};
-        \node[rectangle, rounded corners=3pt, draw=blue!60!black, fill=blue!5, minimum width=3.4cm, minimum height=0.8cm, font=\bfseries] at (\xb,0) {Minh (B) :5000};
+        \node[rectangle, rounded corners=3pt, draw=blue!60!black, fill=blue!5, minimum width=3.4cm, minimum height=0.8cm, font=\bfseries] at (\xb,0) {Minh (B) :5001};
         \draw[gray, dashed] (\xa,-0.4) -- (\xa,-14.6);
         \draw[gray, dashed] (\xb,-0.4) -- (\xb,-14.6);
 
-        \draw[msg, draw=orange!80!black, dashed] (\xa,-1.1) -- node[lbl, above, text=orange!70!black]{HELLO|Quan|5000|online|321527f0} (\xb,-1.1);
-        \draw[msg, draw=orange!80!black, dashed] (\xb,-1.9) -- node[lbl, above, text=orange!70!black]{HELLO|Minh|5000|online|0a894125} (\xa,-1.9);
+        \draw[msg, draw=orange!80!black, dashed] (\xa,-1.1) -- node[lbl, above, text=orange!70!black]{HELLO|Quan|5000|online|9e7bf2ae} (\xb,-1.1);
+        \draw[msg, draw=orange!80!black, dashed] (\xb,-1.9) -- node[lbl, above, text=orange!70!black]{HELLO|Minh|5001|online|6e2d2b1e} (\xa,-1.9);
         \node[note, anchor=east] at (\xa-0.15,-2.6) {/chat Minh};
         \draw[msg, draw=green!50!black] (\xa,-3.2) -- node[lbl, above]{SYN} (\xb,-3.2);
         \draw[msg, draw=green!50!black] (\xb,-3.9) -- node[lbl, above]{SYN, ACK} (\xa,-3.9);
         \draw[msg, draw=green!50!black] (\xa,-4.6) -- node[lbl, above]{ACK} (\xb,-4.6);
         \draw[msg, draw=green!50!black] (\xa,-5.4) -- node[lbl, above]{HELLO|Quan|5000|chat|0} (\xb,-5.4);
-        \draw[msg, draw=green!50!black] (\xb,-6.1) -- node[lbl, above]{HELLO|Minh|5000|chat|0} (\xa,-6.1);
+        \draw[msg, draw=green!50!black] (\xb,-6.1) -- node[lbl, above]{HELLO|Minh|5001|chat|0} (\xa,-6.1);
         \draw[msg, draw=green!50!black] (\xa,-6.9) -- node[lbl, above]{MSG|36 ``Hi Minh, are you ready for the demo?''} (\xb,-6.9);
-        \draw[msg, draw=green!50!black] (\xb,-7.6) -- node[lbl, above]{MSG|23 ``Yes! Send me the slides''} (\xa,-7.6);
+        \draw[msg, draw=green!50!black] (\xb,-7.6) -- node[lbl, above]{MSG|23 ``Yes!\ Send me the slides''} (\xa,-7.6);
         \node[note, anchor=east] at (\xa-0.15,-8.3) {/send slides.pdf};
         \draw[msg, draw=blue!70!black] (\xa,-9.0) -- node[lbl, above]{3-way handshake, HELLO|Quan|5000|file|0} (\xb,-9.0);
-        \draw[msg, draw=blue!70!black] (\xa,-9.8) -- node[lbl, above]{FILE|slides.pdf|2097152 + 2\,097\,152 byte} (\xb,-9.8);
+        \draw[msg, draw=blue!70!black] (\xa,-9.8) -- node[lbl, above]{FILE|slides.pdf|2097152 + 2\,097\,152 bytes} (\xb,-9.8);
         \draw[msg, draw=green!50!black] (\xa,-10.6) -- node[lbl, above]{MSG|12 ``I check that'' (during the transfer)} (\xb,-10.6);
         \draw[msg, draw=blue!70!black] (\xb,-11.4) -- node[lbl, above]{FILE\_OK|0} (\xa,-11.4);
-        \draw[msg, draw=orange!80!black, dashed] (\xb,-12.2) -- node[lbl, above, text=orange!70!black]{HELLO|Minh|5000|away|0a894125} (\xa,-12.2);
+        \draw[msg, draw=orange!80!black, dashed] (\xb,-12.2) -- node[lbl, above, text=orange!70!black]{HELLO|Minh|5001|away|6e2d2b1e} (\xa,-12.2);
         \node[note, anchor=east] at (\xa-0.15,-12.9) {/leave};
         \draw[msg, draw=green!50!black] (\xa,-13.6) -- node[lbl, above]{BYE|0, then FIN} (\xb,-13.6);
     \end{tikzpicture}
@@ -326,7 +326,7 @@ The \code{FrameReader} class keeps an internal buffer: it calls \code{recv()} un
     \label{tab:errors}
     \renewcommand{\arraystretch}{1.2}
     \small
-    \begin{tabularx}{\textwidth}{|p{4.2cm}|X|}
+    \begin{tabularx}{\textwidth}{|p{4.7cm}|X|}
         \hline
         \textbf{Case} & \textbf{Detection and handling} \\
         \hline
@@ -351,12 +351,12 @@ The \code{FrameReader} class keeps an internal buffer: it calls \code{recv()} un
 
 The automated suite (\code{python -m unittest discover tests}) contains 10 tests of the framing and UDP formats (frames split into single bytes, 500 frames in one \code{recv()}, truncated payloads, bad headers, garbage datagrams) and one end-to-end test that runs two real processes: discovery, two-way chat, and a 3~MB file sent during a chat and compared byte for byte. All 11 tests pass, and GitHub Actions reruns them on Ubuntu and Windows after every change.
 
-Manual tests (all passed): two hosts, 192.168.1.12 and 192.168.1.15, ran \code{/list}, chat, a 2~MB file transfer, \code{/status away} and \code{/leave} (Figure~\ref{fig:demo}); three processes on one host with \code{--local} picked ports 5000--5002 automatically; typing while messages arrived; \code{kill -9} on a peer (removed after 10 seconds); and killing the sender during a 760~MB transfer (the receiver reported the error and deleted the \code{.part} file).
+Manual tests (all passed): on a Windows~11 laptop (Wi-Fi, 192.168.115.102/24, Python~3.12), two peers, Quan on TCP port 5000 and Minh on port 5001, discovered each other over the real Wi-Fi network and ran \code{/list}, chat, a 2~MB file transfer (received file identical byte for byte), \code{/status away} and \code{/leave} (Figure~\ref{fig:demo}). On Linux: three processes with \code{-{}-local} picked ports 5000--5002 automatically; typing while messages arrived kept the typed text; \code{kill -9} on a peer removed it after 10 seconds; killing the sender during a 760~MB transfer made the receiver report the error and delete the \code{.part} file.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{assets/demo_session.png}
-    \caption{Demo session on two hosts: Quan (left) and Minh (right)}
+    \caption{Two peers on the Windows laptop: Quan (left) and Minh (right)}
     \label{fig:demo}
 \end{figure}
 
@@ -364,53 +364,53 @@ Manual tests (all passed): two hosts, 192.168.1.12 and 192.168.1.15, ran \code{/
 \section{PACKET ANALYSIS WITH WIRESHARK}
 % =========================================================
 
-Packets were captured with Wireshark \cite{wireshark} on host 192.168.1.12 during the demo session of Figure~\ref{fig:demo} (file \code{docs/captures/lanchat.pcapng}, 161 packets).
+The session of Figure~\ref{fig:demo} was captured with Wireshark~5.0 \cite{wireshark} on the Windows laptop, on two interfaces at once: Wi-Fi, where the broadcasts leave for the LAN, and the Npcap loopback adapter, because Windows keeps TCP traffic between two programs of the same host inside the host. The capture (\code{docs/captures/lanchat.pcapng}) holds 198 packets: 32 on Wi-Fi and 166 on loopback.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\textwidth]{assets/wireshark_udp_broadcast.png}
-    \caption{HELLO broadcasts with the filter \code{udp.port==9999}}
+    \includegraphics[width=\textwidth]{assets/wireshark_udp_broadcast.png}
+    \caption{HELLO broadcasts with the filter \code{udp.port==9999} (frame 1 selected)}
     \label{fig:ws_udp}
 \end{figure}
 
-\textbf{UDP broadcast.} Every 3 seconds each peer sends a 31-byte datagram such as \code{HELLO|Quan|5000|}\allowbreak\code{online|321527f0} to port 9999 of both \code{255.255.255.255} and the subnet broadcast \code{192.168.1.255}; the destination MAC is \code{ff:ff:ff:ff:ff:ff}. The UDP header is only 8 bytes (length $39 = 8 + 31$), with no connection set-up and no acknowledgement. After \code{/status away}, \code{HELLO|Minh|5000|}\allowbreak\code{away|0a894125} is sent immediately (packet 147).
+\textbf{UDP broadcast.} Every 3 seconds each peer sends a 31-byte datagram such as \code{HELLO|Quan|5000|}\allowbreak\code{online|9e7bf2ae} (frame 1, source port 61416) to port 9999 of both \code{255.255.255.255} and the subnet broadcast \code{192.168.115.255}; on Wi-Fi the destination MAC is \code{ff:ff:ff:ff:ff:ff}, so every host on the LAN receives it. The UDP header is only 8 bytes (length $39 = 8 + 31$), with no connection set-up and no acknowledgement. Windows also delivers a copy of each broadcast to local sockets, which is how the second peer on the same PC hears it. After \code{/status away}, \code{HELLO|Minh|5001|}\allowbreak\code{away|6e2d2b1e} (29 bytes) is sent immediately (frames 169--172).
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\textwidth]{assets/wireshark_tcp_handshake.png}
-    \caption{Three-way handshake when opening a chat (filter \code{tcp.stream==0})}
+    \includegraphics[width=\textwidth]{assets/wireshark_tcp_handshake.png}
+    \caption{Three-way handshake when opening a chat (filter \code{tcp.stream==0}, frame 25 selected)}
     \label{fig:ws_handshake}
 \end{figure}
 
 \begin{table}[H]
     \centering
-    \caption{The three handshake packets}
+    \caption{The three handshake packets (.102 = 192.168.115.102)}
     \label{tab:handshake}
-    \renewcommand{\arraystretch}{1.25}
+    \renewcommand{\arraystretch}{1.2}
     \small
-    \begin{tabularx}{\textwidth}{|c|p{3.2cm}|c|X|}
+    \begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}p{2.9cm}|c|X|}
         \hline
         \textbf{No.} & \textbf{Direction} & \textbf{Flags} & \textbf{Explanation} \\
         \hline
-        15 & .12:34604 $\rightarrow$ .15:5000 & SYN & Quan asks to connect to Minh's listening port 5000. Initial sequence number (ISN) 2541543611, MSS 1460, window 64240 \\
+        25 & .102:54496 $\rightarrow$ .102:5001 & SYN & Quan asks to connect to Minh's listening port 5001. Initial sequence number (ISN) 1594899756, MSS 65495, window 65535 \\
         \hline
-        16 & .15:5000 $\rightarrow$ .12:34604 & SYN, ACK & Minh accepts, picks its own ISN 490482081 and acknowledges Quan's SYN with Ack = 2541543612 (ISN + 1, since SYN consumes one sequence number) \\
+        26 & .102:5001 $\rightarrow$ .102:54496 & SYN, ACK & Minh accepts, picks its own ISN 142809068 and acknowledges Quan's SYN with Ack = 1594899757 (ISN + 1, since SYN consumes one sequence number) \\
         \hline
-        17 & .12:34604 $\rightarrow$ .15:5000 & ACK & Quan acknowledges Minh's SYN with Ack = 490482082. Both sides enter ESTABLISHED \\
+        27 & .102:54496 $\rightarrow$ .102:5001 & ACK & Quan acknowledges Minh's SYN with Ack = 142809069. Both sides enter ESTABLISHED \\
         \hline
     \end{tabularx}
 \end{table}
 
-The whole exchange happens inside \code{connect()} on one side and \code{accept()} on the other. It is followed by the frame \code{HELLO|Quan|5000|chat|0} (23 bytes, packet 18) and Minh's HELLO reply (packet 20). The file connection has its own handshake (packets 28--30, port 34610). On \code{/leave}, \code{BYE|0} (packet 149) is sent and the connection is closed with FIN (packets 151--153).
+The exchange happens inside \code{connect()} and \code{accept()}. It is followed by the frame \code{HELLO|Quan|5000|chat|0} (23 bytes, frame 28) and Minh's \code{HELLO|Minh|5001|chat|0} (frame 30). The file transfer has its own connection and handshake (frames 48--50, port 54497). On \code{/leave}, \code{BYE|0} (6 bytes, frame 177) is sent and both sides close with FIN (frames 179--182).
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\textwidth]{assets/wireshark_tcp_msg.png}
-    \caption{An \code{MSG} frame inside the payload of a TCP segment}
+    \includegraphics[width=\textwidth]{assets/wireshark_tcp_msg.png}
+    \caption{An \code{MSG} frame inside the payload of a TCP segment (frame 36)}
     \label{fig:ws_msg}
 \end{figure}
 
-\textbf{Frames inside TCP.} Packet 22 carries 43 bytes of payload: the header \code{MSG|36\textbackslash n} (7 bytes) followed by 36 bytes of text. TCP knows nothing about message boundaries: the sequence number simply grows from 24 to $67 = 24 + 43$, and only the header tells the receiver where the message ends. On the file connection, Minh's final Ack reaches $2097200 = 1~(\text{SYN}) + 23~(\text{HELLO}) + 24~(\text{FILE header}) + 2\,097\,152~(\text{file})$, confirming that every byte arrived, after which Minh sends \code{FILE\_OK|0} (10 bytes).
+\textbf{Frames inside TCP.} Frame 36 carries 43 bytes of payload: the header \code{MSG|36\textbackslash n} (7 bytes) followed by 36 bytes of text. TCP knows nothing about message boundaries: the relative sequence number simply grows from 24 to $67 = 24 + 43$, and only the header tells the receiver where the message ends. On the file connection, each 64~KB \code{sendall()} appears as one 65\,495-byte segment (the loopback MSS) plus one 41-byte segment, and Minh's final Ack (frame 155) reaches $2097200 = 1~(\text{SYN}) + 23~(\text{HELLO}) + 24~(\text{FILE header}) + 2\,097\,152~(\text{file})$, confirming that every byte arrived; Minh then sends \code{FILE\_OK|0} (10 bytes, frame 156).
 
 % =========================================================
 \section{CHALLENGES, LIMITATIONS AND FUTURE WORK}
@@ -434,7 +434,7 @@ The whole exchange happens inside \code{connect()} on one side and \code{accept(
         \hline
         Incoming messages break the line being typed & Read keys one by one; redraw the input line under the screen lock \\
         \hline
-        Windows hosts with several adapters send broadcasts out the wrong one; some Wi-Fi networks block broadcast & Also send to the \code{/24} broadcast, \code{--bcast} option, \code{/connect <ip> <port>} command \\
+        Windows hosts with several adapters send broadcasts out the wrong one; some Wi-Fi networks block broadcast & Also send to the \code{/24} broadcast, \code{-{}-bcast} option, \code{/connect <ip> <port>} command \\
         \hline
     \end{tabularx}
 \end{table}
