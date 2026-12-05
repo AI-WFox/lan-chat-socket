@@ -198,7 +198,7 @@ lan-chat-socket/
 │   └── console.py          input line that survives incoming messages
 ├── tests/                  unit and end-to-end tests
 └── docs/
-    ├── report/             project report (.docx, .pdf)
+    ├── report/             project report (PDF) and its LaTeX source
     ├── captures/           Wireshark capture
     └── img/                diagrams and screenshots
 ```

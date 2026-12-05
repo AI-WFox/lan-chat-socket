@@ -1,0 +1,234 @@
+\documentclass[12pt]{article}
+
+% =========================================================
+% TIẾNG VIỆT
+% =========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[english,vietnamese]{babel}
+
+\addto\captionsvietnamese{
+    \renewcommand{\contentsname}{Mục lục}
+    \renewcommand{\figurename}{Hình}
+    \renewcommand{\tablename}{Bảng}
+    \renewcommand{\listfigurename}{Danh mục hình}
+    \renewcommand{\listtablename}{Danh mục bảng}
+}
+
+% =========================================================
+% FONT
+% =========================================================
+\usepackage{lmodern}
+
+% =========================================================
+% KHỔ GIẤY VÀ LỀ
+% =========================================================
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    left=3cm,
+    right=2cm,
+    top=2.5cm,
+    bottom=2cm,
+    headheight=15pt,
+    headsep=0.6cm,
+    footskip=1cm
+}
+
+% =========================================================
+% GIÃN DÒNG VÀ ĐOẠN VĂN
+% =========================================================
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+
+\usepackage{ragged2e}
+
+% =========================================================
+% HEADER VÀ FOOTER
+% =========================================================
+\usepackage{fancyhdr}
+
+\fancypagestyle{reportstyle}{
+    \fancyhf{}
+
+    % HEADER
+    \fancyhead[L]{\small Đồ án môn Mạng máy tính}
+    \fancyhead[R]{\small LAN Chat \& File Sharing}
+
+    % FOOTER
+    \fancyfoot[C]{\thepage}
+
+    % Đường kẻ dưới header
+    \renewcommand{\headrulewidth}{0.4pt}
+
+    % Không có đường kẻ footer
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% =========================================================
+% FORMAT TIÊU ĐỀ
+% =========================================================
+\usepackage{titlesec}
+
+% SECTION
+\titleformat{\section}
+    {\normalfont\bfseries\fontsize{14}{17}\selectfont}
+    {\thesection.}
+    {0.6em}
+    {}
+
+\titlespacing*{\section}
+    {0pt}
+    {18pt}
+    {10pt}
+
+% SUBSECTION
+\titleformat{\subsection}
+    {\normalfont\bfseries\fontsize{13}{16}\selectfont}
+    {\thesubsection}
+    {0.6em}
+    {}
+
+\titlespacing*{\subsection}
+    {0pt}
+    {14pt}
+    {6pt}
+
+% SUBSUBSECTION
+\titleformat{\subsubsection}
+    {\normalfont\bfseries\fontsize{12}{15}\selectfont}
+    {\thesubsubsection}
+    {0.6em}
+    {}
+
+\titlespacing*{\subsubsection}
+    {0pt}
+    {12pt}
+    {5pt}
+
+% PARAGRAPH
+% Vì báo cáo đang dùng rất nhiều \paragraph{}
+\titleformat{\paragraph}[block]
+    {\normalfont\bfseries\fontsize{12}{15}\selectfont}
+    {}
+    {0pt}
+    {}
+
+\titlespacing*{\paragraph}
+    {0pt}
+    {10pt}
+    {4pt}
+
+% =========================================================
+% CAPTION HÌNH VÀ BẢNG
+% =========================================================
+\usepackage{caption}
+
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    justification=centering,
+    skip=6pt
+}
+
+% =========================================================
+% CÁC PACKAGE CỦA FILE CŨ
+% =========================================================
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage[htt]{hyphenat}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+\usetikzlibrary{
+    shapes.geometric,
+    arrows.meta,
+    positioning,
+    shadows,
+    shapes.multipart
+}
+
+% =========================================================
+% KHOẢNG CÁCH HÌNH / BẢNG
+% =========================================================
+\setlength{\textfloatsep}{12pt}
+\setlength{\floatsep}{10pt}
+\setlength{\intextsep}{10pt}
+
+% =========================================================
+% CODE LISTING
+% =========================================================
+\lstset{
+    language={},
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue}\bfseries,
+    stringstyle=\color{red},
+    commentstyle=\color{green!60!black},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    breaklines=true,
+    frame=single,
+    tabsize=4,
+    showstringspaces=false
+}
+
+% =========================================================
+% LỆNH CHÈN HÌNH
+% =========================================================
+\newcommand{\reportimage}[3]{%
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.95\textwidth]{#1}
+        \caption{#2}
+        \label{#3}
+    \end{figure}
+}
+
+
+% =========================================================
+% BỔ SUNG CHO ĐỒ ÁN LAN CHAT
+% =========================================================
+\hypersetup{hidelinks}
+\lstdefinestyle{py}{
+    language=Python,
+    morekeywords={self,True,False,None},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue!70!black}\bfseries,
+    stringstyle=\color{red!60!black},
+    commentstyle=\color{green!50!black}\itshape,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    frame=single,
+    rulecolor=\color{black!30},
+    backgroundcolor=\color{gray!4},
+    xleftmargin=1.5em,
+    framexleftmargin=1.5em,
+    breaklines=true,
+    showstringspaces=false
+}
+\lstdefinestyle{wire}{
+    basicstyle=\ttfamily\footnotesize,
+    numbers=none,
+    frame=single,
+    rulecolor=\color{black!30},
+    backgroundcolor=\color{gray!4},
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true
+}
+\newcommand{\code}[1]{\texttt{#1}}
+\usetikzlibrary{fit,backgrounds}
+\setlength{\emergencystretch}{3em}
+\AtBeginDocument{\renewcommand{\lstlistingname}{Đoạn mã}}

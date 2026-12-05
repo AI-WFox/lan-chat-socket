@@ -4,3 +4,12 @@ downloads/
 *.part
 .vscode/
 .idea/
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.lof
+*.lot
+*.synctex.gz
