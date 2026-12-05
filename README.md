@@ -4,12 +4,6 @@
 
 **Serverless peer-to-peer chat for the local network, built directly on TCP and UDP sockets.**
 
-[![tests](https://github.com/AI-WFox/lan-chat-socket/actions/workflows/tests.yml/badge.svg)](https://github.com/AI-WFox/lan-chat-socket/actions/workflows/tests.yml)
-![Python](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)
-![Dependencies](https://img.shields.io/badge/dependencies-none-success)
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-
 <img src="docs/img/demo_session.png" alt="Two peers chatting and sending a file" width="900">
 
 </div>
@@ -33,14 +27,14 @@ packages: only the Python standard library (`socket`, `threading`).
 
 ## Features
 
-| | Feature | Details |
-|---|---|---|
-| 📡 | **Automatic discovery** | UDP broadcast every 3 s; peers silent for 10 s are dropped; online/offline notices |
-| 🟢 | **Presence status** | `online` / `away`, announced immediately after a change |
-| 💬 | **Multi-peer chat** | several conversations open at once, unread counters, switch with `/chat` |
-| 📁 | **File transfer** | own TCP connection and thread per file, live percentage, end-to-end acknowledgement |
-| ⌨️ | **Responsive console** | incoming messages never break the line you are typing |
-| 🛡️ | **Robust** | length-prefixed framing, time-outs, partial files removed, clear errors instead of crashes |
+| Feature | Details |
+|---|---|
+| **Automatic discovery** | UDP broadcast every 3 s; peers silent for 10 s are dropped; online/offline notices |
+| **Presence status** | `online` / `away`, announced immediately after a change |
+| **Multi-peer chat** | several conversations open at once, unread counters, switch with `/chat` |
+| **File transfer** | own TCP connection and thread per file, live percentage, end-to-end acknowledgement |
+| **Responsive console** | incoming messages never break the line you are typing |
+| **Robust** | length-prefixed framing, time-outs, partial files removed, clear errors instead of crashes |
 
 ## Quick start
 
