@@ -1,6 +1,6 @@
 # Report source
 
-LaTeX source of `../LAN_Chat_Report.pdf` (Vietnamese).
+LaTeX source of `../LAN_Chat_Report.pdf` (English).
 
 ```bash
 pdflatex main.tex
@@ -9,4 +9,4 @@ pdflatex main.tex
 pdflatex main.tex
 ```
 
-Requires a TeX distribution with Vietnamese support (`vntex`, T5 font encoding), e.g. TeX Live or MiKTeX.
+Requires a TeX distribution with `vntex` (T5 font encoding, needed for the Vietnamese names), e.g. TeX Live or MiKTeX.

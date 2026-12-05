@@ -3,7 +3,7 @@
 \begin{document}
 
 % =========================================================
-% TRANG BÌA
+% COVER PAGE
 % =========================================================
 \begin{titlepage}
     \thispagestyle{empty}
@@ -21,31 +21,31 @@
 
     \begin{center}
         {\fontsize{13}{16}\selectfont
-        \textbf{ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH}}\\[0.25cm]
+        \textbf{VIETNAM NATIONAL UNIVERSITY HO CHI MINH CITY}}\\[0.25cm]
         {\fontsize{13}{16}\selectfont
-        \textbf{TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN}}\\[0.25cm]
+        \textbf{UNIVERSITY OF SCIENCE}}\\[0.25cm]
         {\fontsize{13}{16}\selectfont
-        \textbf{KHOA CÔNG NGHỆ THÔNG TIN}}
+        \textbf{FACULTY OF INFORMATION TECHNOLOGY}}
 
         \vspace{0.8cm}
         \includegraphics[width=3.3cm]{assets/logo_hcmus.png}
         \vspace{0.8cm}
 
         {\fontsize{16}{20}\selectfont
-        \textbf{BÁO CÁO ĐỒ ÁN MÔN HỌC}}\\[0.35cm]
+        \textbf{COURSE PROJECT REPORT}}\\[0.35cm]
         {\fontsize{15}{19}\selectfont
-        \textbf{MẠNG MÁY TÍNH}}
+        \textbf{COMPUTER NETWORKING}}
 
         \vspace{1.2cm}
 
         {\fontsize{14}{18}\selectfont
-        \textbf{ĐỀ TÀI}}\\[0.35cm]
+        \textbf{PROJECT}}\\[0.35cm]
         {\fontsize{20}{24}\selectfont
         \textbf{LAN CHAT \& FILE SHARING}}\\[0.3cm]
         {\fontsize{15}{19}\selectfont
-        \textbf{ỨNG DỤNG TRÒ CHUYỆN VÀ CHIA SẺ TỆP}}\\[0.15cm]
+        \textbf{PEER-TO-PEER CHAT AND FILE SHARING}}\\[0.15cm]
         {\fontsize{15}{19}\selectfont
-        \textbf{TRONG MẠNG CỤC BỘ SỬ DỤNG SOCKET TCP/UDP}}
+        \textbf{OVER A LOCAL NETWORK USING TCP/UDP SOCKETS}}
     \end{center}
 
     \vfill
@@ -53,9 +53,9 @@
     \begin{center}
         \renewcommand{\arraystretch}{1.3}
         \begin{tabular}{@{}ll@{}}
-            \textbf{Giảng viên hướng dẫn:} & Lê Ngọc Sơn \\
+            \textbf{Lecturers:} & Lê Ngọc Sơn \\
             & Nguyễn Thanh Quân \\[0.3cm]
-            \textbf{Sinh viên thực hiện:} & Phạm Khánh Tâm -- 25127135 \\
+            \textbf{Student:} & Phạm Khánh Tâm -- 25127135 \\
         \end{tabular}
     \end{center}
 
@@ -63,7 +63,7 @@
 
     \begin{center}
         {\fontsize{13}{16}\selectfont
-        \textbf{TP. HỒ CHÍ MINH -- 2026}}
+        \textbf{HO CHI MINH CITY -- 2026}}
     \end{center}
 \end{titlepage}
 
@@ -71,13 +71,13 @@
 \pagestyle{plain}
 \pagenumbering{roman}
 
-\section*{LỜI CẢM ƠN}
-\addcontentsline{toc}{section}{LỜI CẢM ƠN}
+\section*{ACKNOWLEDGEMENTS}
+\addcontentsline{toc}{section}{ACKNOWLEDGEMENTS}
 
-Em xin chân thành cảm ơn thầy \textbf{Lê Ngọc Sơn} và thầy \textbf{Nguyễn Thanh Quân} đã giảng dạy và hướng dẫn môn Mạng máy tính. Những kiến thức về mô hình phân tầng, TCP, UDP và lập trình socket mà các thầy truyền đạt là nền tảng trực tiếp để em thực hiện đồ án này. Do kiến thức còn hạn chế, đồ án khó tránh khỏi thiếu sót; em rất mong nhận được góp ý của các thầy.
+I would like to sincerely thank \textbf{Mr. Lê Ngọc Sơn} and \textbf{Mr. Nguyễn Thanh Quân} for teaching and guiding the Computer Networking course. Their lectures on the layered model, TCP, UDP and socket programming were the direct foundation of this project. Since my knowledge and experience are still limited, the project inevitably has shortcomings, and I would greatly appreciate their feedback.
 
 \begin{flushright}
-    \textit{Sinh viên thực hiện}\\
+    \textit{Student}\\
     \textit{Phạm Khánh Tâm}
 \end{flushright}
 
@@ -89,89 +89,89 @@ Em xin chân thành cảm ơn thầy \textbf{Lê Ngọc Sơn} và thầy \textbf
 \pagestyle{reportstyle}
 
 % =========================================================
-\section{TỔNG QUAN ĐỒ ÁN}
+\section{PROJECT OVERVIEW}
 % =========================================================
 
-Đồ án do sinh viên \textbf{Phạm Khánh Tâm} (MSSV \textbf{25127135}) thực hiện cá nhân. Sản phẩm là \textbf{LAN Chat \& File Sharing}, ứng dụng trò chuyện và chia sẻ tệp ngang hàng (peer-to-peer) chạy trên giao diện dòng lệnh. Mọi người dùng chạy cùng một chương trình: chương trình tự phát hiện những người khác trong mạng LAN bằng UDP broadcast, cho phép trò chuyện và gửi tệp qua TCP, và vẫn giữ cuộc trò chuyện thông suốt khi đang truyền tệp. Chương trình viết bằng Python 3.9+ và chỉ dùng thư viện chuẩn (\code{socket}, \code{threading}), chạy trên Windows, Linux và macOS. Mã nguồn: \url{https://github.com/AI-WFox/lan-chat-socket}.
+This project was completed individually by \textbf{Phạm Khánh Tâm} (student ID \textbf{25127135}). The product, \textbf{LAN Chat \& File Sharing}, is a peer-to-peer chat and file sharing application with a command-line interface. Every user runs the same program: it discovers other users on the LAN through UDP broadcast, lets users chat and send files over TCP, and keeps the conversation responsive while files are being transferred. The program is written in Python 3.9+ using only the standard library (\code{socket}, \code{threading}) and runs on Windows, Linux and macOS. Source code: \url{https://github.com/AI-WFox/lan-chat-socket}.
 
 \begin{table}[H]
     \centering
-    \caption{Mức độ hoàn thành theo tiêu chí chấm điểm}
+    \caption{Completion against the grading criteria}
     \label{tab:completion}
     \renewcommand{\arraystretch}{1.3}
     \small
     \begin{tabularx}{\textwidth}{|p{4.6cm}|X|>{\centering\arraybackslash}p{1.6cm}|}
         \hline
-        \textbf{Tiêu chí (trọng số)} & \textbf{Hiện thực} & \textbf{Mức độ} \\
+        \textbf{Criterion (weight)} & \textbf{Implementation} & \textbf{Status} \\
         \hline
-        UDP discovery, danh sách online, trạng thái (15\%) &
-        Broadcast mỗi 3 giây, loại người im lặng quá 10 giây, thông báo online/offline, \code{/status online|away} &
+        UDP discovery, online list, status (15\%) &
+        Broadcast every 3~s, peers silent for 10~s are dropped, online/offline notices, \code{/status online|away} &
         100\% \\
         \hline
-        TCP chat với nhiều người (20\%) &
-        Gửi/nhận bất kỳ lúc nào, nhiều cuộc trò chuyện song song, đếm tin chưa đọc &
+        TCP chat with multiple peers (20\%) &
+        Send/receive at any time, parallel conversations, unread counters &
         100\% \\
         \hline
-        Truyền tệp có tiến độ (15\%) &
-        Kết nối và luồng riêng cho mỗi tệp, hiển thị phần trăm, xác nhận \code{FILE\_OK}, lưu vào \code{downloads/} &
+        File transfer with progress (15\%) &
+        Dedicated connection and thread per file, percentage display, \code{FILE\_OK} acknowledgement, saved to \code{downloads/} &
         100\% \\
         \hline
-        Giao diện console không vỡ dòng (15\%) &
-        Đọc từng phím, vẽ lại dòng nhập bằng \code{\textbackslash r\textbackslash 033[K} dưới khóa màn hình &
+        Console UI without broken lines (15\%) &
+        Key-by-key input, input line redrawn with \code{\textbackslash r\textbackslash 033[K} under a screen lock &
         100\% \\
         \hline
-        Thiết kế giao thức và framing (10\%) &
-        Header một dòng, trường cuối là độ dài payload; đọc lặp đến đủ byte &
+        Protocol design and framing (10\%) &
+        One-line header whose last field is the payload length; reads loop until all bytes arrive &
         100\% \\
         \hline
-        Xử lý lỗi và ổn định (10\%) &
-        Ngắt kết nối, peer offline, tệp không tồn tại, truyền dở dang, lệnh sai &
+        Error handling and stability (10\%) &
+        Disconnects, offline peers, missing files, interrupted transfers, invalid commands &
         100\% \\
         \hline
-        Báo cáo, Wireshark, demo (15\%) &
-        Báo cáo này, ảnh chụp UDP broadcast và bắt tay ba bước, kịch bản demo &
+        Report, Wireshark, demo (15\%) &
+        This report, UDP broadcast and three-way handshake captures, demo script &
         100\% \\
         \hline
     \end{tabularx}
 \end{table}
 
 % =========================================================
-\section{CƠ SỞ LÝ THUYẾT}
+\section{BACKGROUND}
 % =========================================================
 
 \begin{table}[H]
     \centering
-    \caption{So sánh hai giao thức tầng giao vận được sử dụng}
+    \caption{The two transport protocols used}
     \label{tab:tcp_udp}
     \renewcommand{\arraystretch}{1.3}
     \begin{tabularx}{\textwidth}{|p{3.4cm}|X|X|}
         \hline
-        \textbf{Đặc điểm} & \textbf{TCP} \cite{rfc9293} & \textbf{UDP} \cite{rfc768} \\
+        \textbf{Property} & \textbf{TCP} \cite{rfc9293} & \textbf{UDP} \cite{rfc768} \\
         \hline
-        Kết nối & Hướng kết nối, bắt tay ba bước & Không kết nối \\
+        Connection & Connection-oriented, three-way handshake & Connectionless \\
         \hline
-        Độ tin cậy & Bảo đảm đến đủ, đúng thứ tự, không trùng & Có thể mất, trùng, sai thứ tự \\
+        Reliability & Complete, in order, no duplicates & May be lost, duplicated, reordered \\
         \hline
-        Đơn vị dữ liệu & Luồng byte, không có ranh giới thông điệp & Datagram, giữ nguyên ranh giới \\
+        Data unit & Byte stream, no message boundaries & Datagram, boundaries preserved \\
         \hline
-        Broadcast & Không hỗ trợ & Hỗ trợ \\
+        Broadcast & Not supported & Supported \\
         \hline
-        Header & Tối thiểu 20 byte & 8 byte \\
+        Header & At least 20 bytes & 8 bytes \\
         \hline
-        Vai trò trong đồ án & Chat và truyền tệp & Phát hiện peer và trạng thái \\
+        Role in this project & Chat and file transfer & Peer discovery and status \\
         \hline
     \end{tabularx}
 \end{table}
 
-Thông báo hiện diện nhỏ và lặp lại mỗi 3 giây nên mất một gói không ảnh hưởng, còn broadcast giúp một datagram đến được mọi máy trong mạng con mà không cần biết trước địa chỉ; vì vậy phần khám phá dùng UDP. Tin nhắn và tệp không được mất hay sai thứ tự dù chỉ một byte nên dùng TCP \cite{kurose2021}. Để gửi broadcast, socket phải bật \code{SO\_BROADCAST}; để nhiều tiến trình trên một máy cùng nghe một cổng UDP, socket bật \code{SO\_REUSEADDR} (và \code{SO\_REUSEPORT} trên Linux/macOS) trước \code{bind} \cite{rfc919,beej}.
+Presence announcements are small and repeated every 3 seconds, so losing one does no harm, and a broadcast reaches every host in the subnet without knowing any address in advance; discovery therefore uses UDP. Messages and files must not lose or reorder a single byte, so they use TCP \cite{kurose2021}. To send broadcasts a socket must enable \code{SO\_BROADCAST}; to let several processes on one host listen on the same UDP port, the socket enables \code{SO\_REUSEADDR} (and \code{SO\_REUSEPORT} on Linux/macOS) before \code{bind} \cite{rfc919,beej}.
 
-TCP chỉ bảo đảm chuỗi byte đến đúng và đủ, không bảo toàn ranh giới giữa các lần gửi: một lần \code{send()} có thể đến thành nhiều lần \code{recv()}, và nhiều thông điệp ngắn có thể đến chung một lần \code{recv()} \cite{stevens2003unp}. Ứng dụng vì thế phải tự đóng khung thông điệp (mục~\ref{sec:framing}).
+TCP only guarantees that the byte stream arrives complete and in order; it does not preserve the boundaries between sends. One \code{send()} may arrive as several \code{recv()} calls, and several short messages may arrive in a single \code{recv()} \cite{stevens2003unp}. The application must therefore frame its own messages (Section~\ref{sec:framing}).
 
 % =========================================================
-\section{KIẾN TRÚC HỆ THỐNG}
+\section{SYSTEM ARCHITECTURE}
 % =========================================================
 
-Mỗi peer có một socket UDP gắn vào cổng khám phá chung 9999 và một socket TCP lắng nghe (mặc định cổng 5000). Một cuộc trò chuyện dùng một kết nối TCP lâu dài giữa hai peer; mỗi lần gửi tệp mở thêm một kết nối TCP ngắn hạn riêng (Hình~\ref{fig:architecture}).
+Each peer owns a UDP socket bound to the shared discovery port 9999 and a listening TCP socket (port 5000 by default). A conversation uses one long-lived TCP connection between two peers; each file transfer opens an additional short-lived TCP connection of its own (Figure~\ref{fig:architecture}).
 
 \begin{figure}[H]
     \centering
@@ -187,14 +187,14 @@ Mỗi peer có một socket UDP gắn vào cổng khám phá chung 9999 và mộ
         flow/.style={->, >=Latex, line width=1pt}
     ]
         % Peer A
-        \node[main] (main) at (0,0) {\textbf{Main thread}\\ \footnotesize bàn phím $\rightarrow$ lệnh, gửi MSG};
-        \node[udp] (bc) at (-1.95,-1.45) {\textbf{UDP broadcaster}\\ \footnotesize HELLO mỗi 3 giây};
-        \node[udp] (ls) at (1.95,-1.45) {\textbf{UDP listener}\\ \footnotesize danh sách online};
+        \node[main] (main) at (0,0) {\textbf{Main thread}\\ \footnotesize keyboard $\rightarrow$ commands, sends MSG};
+        \node[udp] (bc) at (-1.95,-1.45) {\textbf{UDP broadcaster}\\ \footnotesize HELLO every 3 s};
+        \node[udp] (ls) at (1.95,-1.45) {\textbf{UDP listener}\\ \footnotesize online list};
         \node[tcp] (acc) at (-1.95,-2.9) {\textbf{TCP acceptor}\\ \footnotesize \code{accept()}};
-        \node[tcp] (rcv) at (1.95,-2.9) {\textbf{TCP receivers}\\ \footnotesize mỗi kết nối một luồng};
-        \node[tcp, minimum width=7.5cm] (fs) at (0,-4.35) {\textbf{File senders}\\ \footnotesize mỗi tệp một luồng và một kết nối TCP};
-        \node[st] (state) at (0,-5.85) {\textbf{Dữ liệu dùng chung (có khóa)}\\ \footnotesize peers $\cdot$ connections $\cdot$ unread $\cdot$ current $\cdot$ transfers};
-        \node[con] (console) at (0,-7.3) {\textbf{Console (screen lock)}\\ \footnotesize lịch sử phía trên, dòng nhập ở cuối};
+        \node[tcp] (rcv) at (1.95,-2.9) {\textbf{TCP receivers}\\ \footnotesize per-connection threads};
+        \node[tcp, minimum width=7.5cm] (fs) at (0,-4.35) {\textbf{File senders}\\ \footnotesize one thread and one TCP connection per file};
+        \node[st] (state) at (0,-5.85) {\textbf{Shared state (locked)}\\ \footnotesize peers $\cdot$ connections $\cdot$ unread $\cdot$ current $\cdot$ transfers};
+        \node[con] (console) at (0,-7.3) {\textbf{Console (screen lock)}\\ \footnotesize history above, input line at the bottom};
         \begin{scope}[on background layer]
         \node[peer, fit=(main)(bc)(ls)(console), inner sep=0.35cm, label={[font=\bfseries\color{blue!60!black}]above:Peer A (lanchat.py)}] (pa) {};
         \end{scope}
@@ -202,39 +202,39 @@ Mỗi peer có một socket UDP gắn vào cổng khám phá chung 9999 và mộ
         % Peer B
         \node[udp, minimum width=5.2cm] (budp) at (11.6,-1.45) {\textbf{UDP :9999}\\ \footnotesize broadcaster + listener};
         \node[tcp, minimum width=5.2cm] (btcp) at (11.6,-2.9) {\textbf{TCP :5000}\\ \footnotesize acceptor + receivers};
-        \node[tcp, minimum width=5.2cm] (bfile) at (11.6,-4.35) {\textbf{File receiver}\\ \footnotesize ghi vào \code{downloads/}};
+        \node[tcp, minimum width=5.2cm] (bfile) at (11.6,-4.35) {\textbf{File receiver}\\ \footnotesize writes to \code{downloads/}};
         \begin{scope}[on background layer]
-        \node[peer, fit=(budp)(btcp)(bfile), inner sep=0.35cm, label={[font=\bfseries\color{blue!60!black}]above:Peer B (cùng chương trình)}] (pb) {};
+        \node[peer, fit=(budp)(btcp)(bfile), inner sep=0.35cm, label={[font=\bfseries\color{blue!60!black}]above:Peer B (same program)}] (pb) {};
         \end{scope}
 
         \draw[flow, draw=orange!80!black, dashed] (ls.east) -- node[above, font=\scriptsize, text=orange!70!black]{UDP broadcast} node[below, font=\scriptsize\ttfamily, text=orange!70!black]{HELLO|A|5000|online|id} (budp.west);
-        \draw[flow, draw=green!50!black, <->] (rcv.east) -- node[above, font=\scriptsize, text=green!40!black]{kết nối chat (TCP)} node[below, font=\scriptsize\ttfamily, text=green!40!black]{HELLO, MSG, BYE} (btcp.west);
-        \draw[flow, draw=green!50!black] (fs.east) -- node[above, font=\scriptsize, text=green!40!black]{kết nối tệp (TCP)} node[below, font=\scriptsize\ttfamily, text=green!40!black]{HELLO, FILE $\rightarrow$ FILE\_OK} (bfile.west);
+        \draw[flow, draw=green!50!black, <->] (rcv.east) -- node[above, font=\scriptsize, text=green!40!black]{chat connection (TCP)} node[below, font=\scriptsize\ttfamily, text=green!40!black]{HELLO, MSG, BYE} (btcp.west);
+        \draw[flow, draw=green!50!black] (fs.east) -- node[above, font=\scriptsize, text=green!40!black]{file connection (TCP)} node[below, font=\scriptsize\ttfamily, text=green!40!black]{HELLO, FILE $\rightarrow$ FILE\_OK} (bfile.west);
     \end{tikzpicture}
     }
-    \caption{Kiến trúc một peer và các kết nối giữa hai peer}
+    \caption{Architecture of one peer and the connections between two peers}
     \label{fig:architecture}
 \end{figure}
 
-Mọi thao tác có thể bị chặn đều chạy trong luồng riêng \cite{pythreading}: luồng chính đọc bàn phím; một luồng phát HELLO qua UDP mỗi 3 giây; một luồng nghe UDP cập nhật danh sách online và loại peer im lặng quá 10 giây; một luồng \code{accept()} kết nối TCP mới; mỗi kết nối có một luồng nhận; mỗi tệp gửi đi có một luồng gửi. Dữ liệu dùng chung (danh sách peer, các kết nối, hàng đợi tin chưa đọc, tệp đang truyền) được bảo vệ bằng khóa; mỗi kết nối có \code{send\_lock} để byte của hai frame không xen lẫn, và \code{Console.lock} tuần tự hóa mọi thao tác in ra màn hình. Khóa chỉ được giữ khi sao chép hoặc cập nhật dữ liệu, không giữ khi gọi hàm mạng, nên không xảy ra deadlock.
+Every operation that can block runs in its own thread \cite{pythreading}: the main thread reads the keyboard; one thread broadcasts HELLO over UDP every 3 seconds; one thread listens on UDP, updates the online list and drops peers that have been silent for 10 seconds; one thread runs \code{accept()} for new TCP connections; each connection has a receiver thread; and each outgoing file has a sender thread. Shared state (the peer list, connections, unread queues, active transfers) is protected by locks; each connection has a \code{send\_lock} so that bytes of two frames never interleave, and \code{Console.lock} serialises all screen output. Locks are held only while copying or updating data, never during network calls, so no deadlock can occur.
 
 % =========================================================
-\section{THIẾT KẾ GIAO THỨC TẦNG ỨNG DỤNG}
+\section{APPLICATION PROTOCOL DESIGN}
 % =========================================================
 
-\subsection{Thông điệp khám phá qua UDP}
+\subsection{Discovery messages over UDP}
 
 \begin{lstlisting}[style=wire]
 HELLO|<name>|<tcp_port>|<status>|<instance_id>     every 3 s
 BYE|<name>|<tcp_port>|<instance_id>                once, on /quit
 \end{lstlisting}
 
-Bên nhận lấy IP người gửi từ \code{recvfrom()} và cổng TCP từ nội dung thông điệp. \code{instance\_id} là chuỗi ngẫu nhiên sinh khi khởi động, giúp bỏ qua broadcast của chính mình và phân biệt hai người trùng tên. Peer im lặng quá 10 giây bị loại khỏi danh sách; \code{BYE} giúp loại ngay khi thoát bình thường. Datagram sai định dạng bị bỏ qua.
+The receiver takes the sender's IP address from \code{recvfrom()} and the TCP port from the message. \code{instance\_id} is a random string generated at start-up; it lets a peer ignore its own broadcasts and tell apart two users with the same name. A peer that stays silent for 10 seconds is removed from the list, and \code{BYE} removes it immediately on a normal exit. Malformed datagrams are ignored.
 
-\subsection{Đóng khung thông điệp trên TCP}
+\subsection{Message framing over TCP}
 \label{sec:framing}
 
-Mỗi frame gồm một dòng header kết thúc bằng \code{\textbackslash n}, trường cuối của header là độ dài payload theo sau:
+Each frame consists of one header line terminated by \code{\textbackslash n}; the last header field is the length of the payload that follows:
 
 \begin{lstlisting}[style=wire]
 <TYPE>|<arg1>|...|<argN>|<payload_length>\n<payload bytes>
@@ -242,30 +242,30 @@ Mỗi frame gồm một dòng header kết thúc bằng \code{\textbackslash n},
 
 \begin{table}[H]
     \centering
-    \caption{Các loại frame trên kết nối TCP}
+    \caption{Frame types on a TCP connection}
     \label{tab:frames}
     \renewcommand{\arraystretch}{1.3}
     \small
     \begin{tabularx}{\textwidth}{|p{5.7cm}|p{2.5cm}|X|}
         \hline
-        \textbf{Frame} & \textbf{Chiều} & \textbf{Ý nghĩa} \\
+        \textbf{Frame} & \textbf{Direction} & \textbf{Meaning} \\
         \hline
-        \code{HELLO|<name>|<port>|<kind>|0} & Hai chiều, frame đầu tiên & Định danh peer (tên, cổng lắng nghe) và mục đích kết nối (\code{chat} hoặc \code{file}) \\
+        \code{HELLO|<name>|<port>|<kind>|0} & Both, first frame & Identifies the peer (name, listening port) and the purpose of the connection (\code{chat} or \code{file}) \\
         \hline
-        \code{MSG|<n>} + n byte & Hai chiều & Một tin nhắn UTF-8, có thể chứa mọi ký tự kể cả \code{|} và xuống dòng \\
+        \code{MSG|<n>} + n byte & Both & One UTF-8 message; may contain any character, including \code{|} and newlines \\
         \hline
-        \code{BYE|0} & Hai chiều & Đóng cuộc trò chuyện (\code{/leave}, \code{/quit}) \\
+        \code{BYE|0} & Both & Closes the conversation (\code{/leave}, \code{/quit}) \\
         \hline
-        \code{FILE|<filename>|<n>} + n byte & Gửi $\rightarrow$ nhận & Tên tệp và nội dung nhị phân \\
+        \code{FILE|<filename>|<n>} + n byte & Sender $\rightarrow$ receiver & File name and binary content \\
         \hline
-        \code{FILE\_OK|0} & Nhận $\rightarrow$ gửi & Tệp đã được ghi đầy đủ \\
+        \code{FILE\_OK|0} & Receiver $\rightarrow$ sender & File fully written \\
         \hline
-        \code{FILE\_ERR|<reason>|0} & Nhận $\rightarrow$ gửi & Không lưu được tệp \\
+        \code{FILE\_ERR|<reason>|0} & Receiver $\rightarrow$ sender & File could not be saved \\
         \hline
     \end{tabularx}
 \end{table}
 
-Lớp \code{FrameReader} giữ bộ đệm nội bộ, gọi \code{recv()} đến khi có \code{\textbackslash n} để lấy header, rồi lặp \code{recv()} đến khi đủ đúng \code{<length>} byte payload. Nếu \code{recv()} trả về 0 byte giữa chừng thì báo lỗi mất kết nối thay vì coi là thông điệp ngắn. Header quá 1~KB và tin nhắn quá 64~KB bị từ chối; nội dung tệp được đọc theo từng khối 64~KB và ghi thẳng xuống đĩa. Độ dài được chọn thay cho ký tự phân cách vì tin nhắn và tệp nhị phân có thể chứa bất kỳ byte nào, và độ dài cũng chính là mẫu số để tính phần trăm tiến độ. Frame \code{HELLO} đầu tiên mang tên và cổng lắng nghe của bên gọi, vì cổng nguồn của kết nối đến là cổng tạm ngẫu nhiên. Hình~\ref{fig:sequence} mô tả một phiên hoàn chỉnh.
+The \code{FrameReader} class keeps an internal buffer: it calls \code{recv()} until a \code{\textbackslash n} is available to obtain the header, then loops on \code{recv()} until exactly \code{<length>} payload bytes have arrived. If \code{recv()} returns 0 bytes midway, a lost connection is reported instead of a short message being accepted. Headers over 1~KB and messages over 64~KB are rejected, and file content is read in 64~KB chunks and written straight to disk. A length prefix was chosen over a delimiter because messages and binary files may contain any byte, and the length is also the denominator of the progress percentage. The first \code{HELLO} frame carries the caller's name and listening port, because the source port of an incoming connection is a random ephemeral port. Figure~\ref{fig:sequence} shows a complete session.
 
 \begin{figure}[H]
     \centering
@@ -292,157 +292,157 @@ Lớp \code{FrameReader} giữ bộ đệm nội bộ, gọi \code{recv()} đế
         \draw[msg, draw=green!50!black] (\xa,-6.9) -- node[lbl, above]{MSG|36 ``Hi Minh, are you ready for the demo?''} (\xb,-6.9);
         \draw[msg, draw=green!50!black] (\xb,-7.6) -- node[lbl, above]{MSG|23 ``Yes! Send me the slides''} (\xa,-7.6);
         \node[note, anchor=east] at (\xa-0.15,-8.3) {/send slides.pdf};
-        \draw[msg, draw=blue!70!black] (\xa,-9.0) -- node[lbl, above]{bắt tay 3 bước, HELLO|Quan|5000|file|0} (\xb,-9.0);
+        \draw[msg, draw=blue!70!black] (\xa,-9.0) -- node[lbl, above]{3-way handshake, HELLO|Quan|5000|file|0} (\xb,-9.0);
         \draw[msg, draw=blue!70!black] (\xa,-9.8) -- node[lbl, above]{FILE|slides.pdf|2097152 + 2\,097\,152 byte} (\xb,-9.8);
-        \draw[msg, draw=green!50!black] (\xa,-10.6) -- node[lbl, above]{MSG|12 ``I check that'' (trong lúc gửi tệp)} (\xb,-10.6);
+        \draw[msg, draw=green!50!black] (\xa,-10.6) -- node[lbl, above]{MSG|12 ``I check that'' (during the transfer)} (\xb,-10.6);
         \draw[msg, draw=blue!70!black] (\xb,-11.4) -- node[lbl, above]{FILE\_OK|0} (\xa,-11.4);
         \draw[msg, draw=orange!80!black, dashed] (\xb,-12.2) -- node[lbl, above, text=orange!70!black]{HELLO|Minh|5000|away|0a894125} (\xa,-12.2);
         \node[note, anchor=east] at (\xa-0.15,-12.9) {/leave};
-        \draw[msg, draw=green!50!black] (\xa,-13.6) -- node[lbl, above]{BYE|0, sau đó FIN} (\xb,-13.6);
+        \draw[msg, draw=green!50!black] (\xa,-13.6) -- node[lbl, above]{BYE|0, then FIN} (\xb,-13.6);
     \end{tikzpicture}
     }
-    \caption{Trình tự thông điệp giữa hai peer (cam: UDP, xanh lá: kết nối chat, xanh dương: kết nối tệp)}
+    \caption{Message sequence between two peers (orange: UDP, green: chat connection, blue: file connection)}
     \label{fig:sequence}
 \end{figure}
 
 % =========================================================
-\section{CHI TIẾT HIỆN THỰC}
+\section{IMPLEMENTATION DETAILS}
 % =========================================================
 
-\textbf{Gõ phím trong lúc nhận tin nhắn.} Chương trình không dùng \code{input()} mà đọc từng phím vào bộ đệm (\code{msvcrt.getwch()} trên Windows, \code{tty.setcbreak()} và bộ giải mã UTF-8 tăng dần trên Linux/macOS), nên luôn biết người dùng đang gõ gì. Khi tin nhắn đến, \code{Console.print()} dưới khóa màn hình ghi \code{\textbackslash r\textbackslash 033[K} để xóa dòng nhập \cite{ecma48}, in tin nhắn, rồi vẽ lại dấu nhắc cùng phần đang gõ (Hình~\ref{fig:redraw}). Tiến độ truyền tệp được hiển thị tại chỗ trong dấu nhắc, ví dụ \code{[send slides.pdf 42\%] > }.
+\textbf{Typing while messages arrive.} Instead of \code{input()}, the program reads keys one at a time into a buffer (\code{msvcrt.getwch()} on Windows; \code{tty.setcbreak()} with an incremental UTF-8 decoder on Linux/macOS), so it always knows what the user has typed. When a message arrives, \code{Console.print()}, under the screen lock, writes \code{\textbackslash r\textbackslash 033[K} to clear the input line \cite{ecma48}, prints the message, then redraws the prompt with the typed text (Figure~\ref{fig:redraw}). Transfer progress is shown in place inside the prompt, for example \code{[send slides.pdf 42\%] > }.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.95\textwidth]{assets/redraw.png}
-    \caption{Trái: người dùng đang gõ. Phải: tin nhắn đến được chèn phía trên, phần đang gõ được giữ nguyên}
+    \caption{Left: the user is typing. Right: an incoming message is inserted above and the typed text is kept}
     \label{fig:redraw}
 \end{figure}
 
-\textbf{Truyền tệp.} Luồng gửi mở kết nối mới, gửi \code{HELLO} loại \code{file}, header \code{FILE} rồi gửi tệp theo khối 64~KB. Vì TCP giao byte đúng thứ tự, kết nối riêng giúp tin nhắn không phải chờ sau tệp. Bên nhận ghi vào \code{<tên>.part}, chỉ đổi tên khi đủ byte rồi trả \code{FILE\_OK}; bên gửi chờ \code{FILE\_OK} vì \code{sendall()} trả về chỉ có nghĩa dữ liệu đã vào bộ đệm gửi. Tên tệp được rút về tên cơ sở để chặn đường dẫn kiểu \code{../../x}; tệp trùng tên được lưu thành \code{name (1).ext}.
+\textbf{File transfer.} The sender thread opens a new connection, sends a \code{HELLO} of kind \code{file} and a \code{FILE} header, then streams the file in 64~KB chunks. Because TCP delivers bytes strictly in order, a separate connection keeps chat messages from waiting behind the file. The receiver writes to \code{<name>.part}, renames it only after every byte has arrived, and replies \code{FILE\_OK}; the sender waits for \code{FILE\_OK} because the return of \code{sendall()} only means the data reached the local send buffer. Received names are reduced to their base name to block paths such as \code{../../x}, and duplicates are saved as \code{name (1).ext}.
 
 \begin{table}[H]
     \centering
-    \caption{Các tình huống lỗi và cách xử lý}
+    \caption{Error cases and how they are handled}
     \label{tab:errors}
     \renewcommand{\arraystretch}{1.2}
     \small
     \begin{tabularx}{\textwidth}{|p{4.2cm}|X|}
         \hline
-        \textbf{Tình huống} & \textbf{Cách phát hiện và xử lý} \\
+        \textbf{Case} & \textbf{Detection and handling} \\
         \hline
-        Peer rời trò chuyện, thoát hoặc mất mạng & Frame \code{BYE}, \code{recv()} trả về 0, \code{ConnectionResetError} hoặc 10 giây không broadcast: thông báo và dọn kết nối \\
+        Peer leaves the chat, quits or loses the network & \code{BYE} frame, \code{recv()} returns 0, \code{ConnectionResetError} or 10 seconds without broadcasts: notify and clean up the connection \\
         \hline
-        Kết nối tới người đã offline & \code{connect()} bị từ chối hoặc quá 5 giây: báo lỗi, chương trình tiếp tục \\
+        Connecting to a peer that went offline & \code{connect()} refused or times out after 5 seconds: report the error, keep running \\
         \hline
-        Truyền tệp bị ngắt & Kết nối đóng trước khi đủ byte: hai bên báo lỗi, bên nhận xóa tệp \code{.part} \\
+        Interrupted file transfer & Connection closes before all bytes arrive: both sides report it, the receiver deletes the \code{.part} file \\
         \hline
-        Tệp không tồn tại, lệnh sai & Kiểm tra trước khi gửi; in hướng dẫn ngắn \\
+        Missing file, invalid command & Checked before sending; a short usage hint is printed \\
         \hline
-        Frame hoặc datagram sai & Bỏ qua datagram; đóng kết nối TCP kèm thông báo \\
+        Malformed frame or datagram & Datagram ignored; TCP connection closed with a notice \\
         \hline
-        Cổng TCP 5000 bị chiếm & Tự dùng cổng trống kế tiếp (5001, 5002, \dots) \\
+        TCP port 5000 already in use & The next free port (5001, 5002, \dots) is used automatically \\
         \hline
     \end{tabularx}
 \end{table}
 
 % =========================================================
-\section{KIỂM THỬ}
+\section{TESTING}
 % =========================================================
 
-Bộ kiểm thử tự động (\code{python -m unittest discover tests}) gồm 10 ca kiểm thử framing và giao thức UDP (frame bị cắt thành từng byte, 500 frame trong một \code{recv()}, payload thiếu, header sai, datagram rác) và một ca kiểm thử đầu cuối chạy hai tiến trình thật: khám phá, chat hai chiều, gửi tệp 3~MB trong lúc chat và so sánh từng byte. Kết quả 11/11 đạt; GitHub Actions chạy lại trên Ubuntu và Windows sau mỗi lần cập nhật.
+The automated suite (\code{python -m unittest discover tests}) contains 10 tests of the framing and UDP formats (frames split into single bytes, 500 frames in one \code{recv()}, truncated payloads, bad headers, garbage datagrams) and one end-to-end test that runs two real processes: discovery, two-way chat, and a 3~MB file sent during a chat and compared byte for byte. All 11 tests pass, and GitHub Actions reruns them on Ubuntu and Windows after every change.
 
-Kiểm thử thủ công (đều đạt): hai host 192.168.1.12 và 192.168.1.15 thực hiện \code{/list}, chat, gửi tệp 2~MB, \code{/status away}, \code{/leave} (Hình~\ref{fig:demo}); ba tiến trình trên một máy với \code{--local} tự chọn cổng 5000--5002; gõ phím khi có tin nhắn đến; \code{kill -9} một peer (bị loại sau 10 giây) và tắt bên gửi khi đang gửi tệp 760~MB (bên nhận báo lỗi, xóa \code{.part}).
+Manual tests (all passed): two hosts, 192.168.1.12 and 192.168.1.15, ran \code{/list}, chat, a 2~MB file transfer, \code{/status away} and \code{/leave} (Figure~\ref{fig:demo}); three processes on one host with \code{--local} picked ports 5000--5002 automatically; typing while messages arrived; \code{kill -9} on a peer (removed after 10 seconds); and killing the sender during a 760~MB transfer (the receiver reported the error and deleted the \code{.part} file).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{assets/demo_session.png}
-    \caption{Phiên demo trên hai host: Quan (trái) và Minh (phải)}
+    \caption{Demo session on two hosts: Quan (left) and Minh (right)}
     \label{fig:demo}
 \end{figure}
 
 % =========================================================
-\section{PHÂN TÍCH GÓI TIN BẰNG WIRESHARK}
+\section{PACKET ANALYSIS WITH WIRESHARK}
 % =========================================================
 
-Gói tin được bắt bằng Wireshark \cite{wireshark} trên host 192.168.1.12 trong phiên demo ở Hình~\ref{fig:demo} (tệp \code{docs/captures/lanchat.pcapng}, 161 gói).
+Packets were captured with Wireshark \cite{wireshark} on host 192.168.1.12 during the demo session of Figure~\ref{fig:demo} (file \code{docs/captures/lanchat.pcapng}, 161 packets).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.88\textwidth]{assets/wireshark_udp_broadcast.png}
-    \caption{Gói HELLO broadcast với bộ lọc \code{udp.port==9999}}
+    \caption{HELLO broadcasts with the filter \code{udp.port==9999}}
     \label{fig:ws_udp}
 \end{figure}
 
-\textbf{UDP broadcast.} Mỗi 3 giây, mỗi peer gửi một datagram 31 byte như \code{HELLO|Quan|5000|}\allowbreak\code{online|321527f0} tới cổng 9999 của IP \code{255.255.255.255} và của broadcast mạng con \code{192.168.1.255}; MAC đích là \code{ff:ff:ff:ff:ff:ff}. Header UDP chỉ có 8 byte (độ dài $39 = 8 + 31$), không có kết nối và xác nhận. Sau \code{/status away}, gói \code{HELLO|Minh|5000|}\allowbreak\code{away|0a894125} được gửi ngay (gói 147).
+\textbf{UDP broadcast.} Every 3 seconds each peer sends a 31-byte datagram such as \code{HELLO|Quan|5000|}\allowbreak\code{online|321527f0} to port 9999 of both \code{255.255.255.255} and the subnet broadcast \code{192.168.1.255}; the destination MAC is \code{ff:ff:ff:ff:ff:ff}. The UDP header is only 8 bytes (length $39 = 8 + 31$), with no connection set-up and no acknowledgement. After \code{/status away}, \code{HELLO|Minh|5000|}\allowbreak\code{away|0a894125} is sent immediately (packet 147).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.88\textwidth]{assets/wireshark_tcp_handshake.png}
-    \caption{Bắt tay ba bước khi mở cuộc trò chuyện (bộ lọc \code{tcp.stream==0})}
+    \caption{Three-way handshake when opening a chat (filter \code{tcp.stream==0})}
     \label{fig:ws_handshake}
 \end{figure}
 
 \begin{table}[H]
     \centering
-    \caption{Ba gói của quá trình bắt tay}
+    \caption{The three handshake packets}
     \label{tab:handshake}
     \renewcommand{\arraystretch}{1.25}
     \small
     \begin{tabularx}{\textwidth}{|c|p{3.2cm}|c|X|}
         \hline
-        \textbf{Gói} & \textbf{Chiều} & \textbf{Cờ} & \textbf{Giải thích} \\
+        \textbf{No.} & \textbf{Direction} & \textbf{Flags} & \textbf{Explanation} \\
         \hline
-        15 & .12:34604 $\rightarrow$ .15:5000 & SYN & Quan xin kết nối tới cổng lắng nghe 5000 của Minh. Số thứ tự ban đầu (ISN) 2541543611, MSS 1460, cửa sổ 64240 \\
+        15 & .12:34604 $\rightarrow$ .15:5000 & SYN & Quan asks to connect to Minh's listening port 5000. Initial sequence number (ISN) 2541543611, MSS 1460, window 64240 \\
         \hline
-        16 & .15:5000 $\rightarrow$ .12:34604 & SYN, ACK & Minh chấp nhận, chọn ISN riêng 490482081 và xác nhận SYN của Quan với Ack = 2541543612 (ISN + 1, vì SYN chiếm một số thứ tự) \\
+        16 & .15:5000 $\rightarrow$ .12:34604 & SYN, ACK & Minh accepts, picks its own ISN 490482081 and acknowledges Quan's SYN with Ack = 2541543612 (ISN + 1, since SYN consumes one sequence number) \\
         \hline
-        17 & .12:34604 $\rightarrow$ .15:5000 & ACK & Quan xác nhận SYN của Minh với Ack = 490482082. Kết nối chuyển sang ESTABLISHED ở cả hai phía \\
+        17 & .12:34604 $\rightarrow$ .15:5000 & ACK & Quan acknowledges Minh's SYN with Ack = 490482082. Both sides enter ESTABLISHED \\
         \hline
     \end{tabularx}
 \end{table}
 
-Quá trình này diễn ra bên trong \code{connect()} và \code{accept()}. Ngay sau đó là frame \code{HELLO|Quan|5000|chat|0} (23 byte, gói 18) và HELLO trả lời của Minh (gói 20). Kết nối gửi tệp có lần bắt tay riêng (gói 28--30, cổng 34610). Khi \code{/leave}, \code{BYE|0} (gói 149) được gửi rồi đóng kết nối bằng FIN (gói 151--153).
+The whole exchange happens inside \code{connect()} on one side and \code{accept()} on the other. It is followed by the frame \code{HELLO|Quan|5000|chat|0} (23 bytes, packet 18) and Minh's HELLO reply (packet 20). The file connection has its own handshake (packets 28--30, port 34610). On \code{/leave}, \code{BYE|0} (packet 149) is sent and the connection is closed with FIN (packets 151--153).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.88\textwidth]{assets/wireshark_tcp_msg.png}
-    \caption{Frame \code{MSG} nằm trong payload của một segment TCP}
+    \caption{An \code{MSG} frame inside the payload of a TCP segment}
     \label{fig:ws_msg}
 \end{figure}
 
-\textbf{Frame bên trong TCP.} Gói 22 mang 43 byte payload: header \code{MSG|36\textbackslash n} (7 byte) và 36 byte nội dung. TCP không biết ranh giới tin nhắn: số thứ tự chỉ tăng từ 24 lên $67 = 24 + 43$; chính header cho bên nhận biết tin nhắn kết thúc ở đâu. Trên kết nối tệp, Ack cuối của Minh đạt $2097200 = 1~(\text{SYN}) + 23~(\text{HELLO}) + 24~(\text{header FILE}) + 2\,097\,152~(\text{tệp})$, xác nhận đã nhận đủ từng byte, sau đó Minh gửi \code{FILE\_OK|0} (10 byte).
+\textbf{Frames inside TCP.} Packet 22 carries 43 bytes of payload: the header \code{MSG|36\textbackslash n} (7 bytes) followed by 36 bytes of text. TCP knows nothing about message boundaries: the sequence number simply grows from 24 to $67 = 24 + 43$, and only the header tells the receiver where the message ends. On the file connection, Minh's final Ack reaches $2097200 = 1~(\text{SYN}) + 23~(\text{HELLO}) + 24~(\text{FILE header}) + 2\,097\,152~(\text{file})$, confirming that every byte arrived, after which Minh sends \code{FILE\_OK|0} (10 bytes).
 
 % =========================================================
-\section{KHÓ KHĂN, HẠN CHẾ VÀ HƯỚNG PHÁT TRIỂN}
+\section{CHALLENGES, LIMITATIONS AND FUTURE WORK}
 % =========================================================
 
 \begin{table}[H]
     \centering
-    \caption{Các vấn đề gặp phải và cách giải quyết}
+    \caption{Problems encountered and their solutions}
     \label{tab:problems}
     \renewcommand{\arraystretch}{1.2}
     \small
     \begin{tabularx}{\textwidth}{|X|X|}
         \hline
-        \textbf{Vấn đề} & \textbf{Giải pháp} \\
+        \textbf{Problem} & \textbf{Solution} \\
         \hline
-        Nhiều tiến trình trên một máy không cùng \code{bind} được cổng UDP 9999 & Bật \code{SO\_REUSEADDR}/\code{SO\_REUSEPORT} trước \code{bind()} \\
+        Several processes on one host cannot \code{bind} UDP port 9999 & Enable \code{SO\_REUSEADDR}/\code{SO\_REUSEPORT} before \code{bind()} \\
         \hline
-        Chương trình nhận lại broadcast của chính mình & Bỏ qua datagram mang \code{instance\_id} của mình \\
+        The program receives its own broadcasts & Ignore datagrams carrying its own \code{instance\_id} \\
         \hline
-        Tin nhắn bị dính nhau hoặc bị cắt đôi & Đóng khung bằng độ dài, lặp \code{recv()} đến khi đủ byte \\
+        Messages arrive merged or split & Length-prefixed framing; loop on \code{recv()} until all bytes arrive \\
         \hline
-        Tin nhắn đến chèn vào giữa dòng đang gõ & Đọc từng phím, vẽ lại dòng nhập dưới khóa màn hình \\
+        Incoming messages break the line being typed & Read keys one by one; redraw the input line under the screen lock \\
         \hline
-        Máy Windows nhiều card mạng, broadcast đi nhầm card; Wi-Fi chặn broadcast & Gửi thêm tới broadcast \code{/24}, tùy chọn \code{--bcast}, lệnh \code{/connect <ip> <port>} \\
+        Windows hosts with several adapters send broadcasts out the wrong one; some Wi-Fi networks block broadcast & Also send to the \code{/24} broadcast, \code{--bcast} option, \code{/connect <ip> <port>} command \\
         \hline
     \end{tabularx}
 \end{table}
 
-\textbf{Hạn chế.} Tin nhắn và tệp chưa được mã hóa (phần Wireshark ở trên đọc được nội dung); khám phá tự động chỉ hoạt động trong một mạng con; tên hiển thị không được xác thực. \textbf{Hướng phát triển:} bọc kết nối TCP bằng TLS (mô-đun \code{ssl}), thêm offset vào frame \code{FILE} để gửi tiếp tệp bị gián đoạn, trò chuyện nhóm qua UDP multicast, và giao diện đồ họa tái sử dụng các mô-đun \code{core}.
+\textbf{Limitations.} Messages and files are not encrypted (the Wireshark analysis above reads their content); automatic discovery works only within one subnet; display names are not authenticated. \textbf{Future work:} wrap TCP connections in TLS (the \code{ssl} module), add an offset to the \code{FILE} frame to resume interrupted transfers, group chat over UDP multicast, and a graphical interface that reuses the \code{core} modules.
 
-\renewcommand{\refname}{TÀI LIỆU THAM KHẢO}
-\addcontentsline{toc}{section}{TÀI LIỆU THAM KHẢO}
+\renewcommand{\refname}{REFERENCES}
+\addcontentsline{toc}{section}{REFERENCES}
 \bibliographystyle{splncs04}
 \bibliography{mybibliography}
 

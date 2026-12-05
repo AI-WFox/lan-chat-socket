@@ -1,19 +1,12 @@
 \documentclass[12pt]{article}
 
 % =========================================================
-% TIẾNG VIỆT
+% LANGUAGE (English text, Vietnamese names need T5 encoding)
 % =========================================================
 \usepackage[utf8]{inputenc}
 \usepackage[T5]{fontenc}
-\usepackage[english,vietnamese]{babel}
+\usepackage[vietnamese,english]{babel}
 
-\addto\captionsvietnamese{
-    \renewcommand{\contentsname}{Mục lục}
-    \renewcommand{\figurename}{Hình}
-    \renewcommand{\tablename}{Bảng}
-    \renewcommand{\listfigurename}{Danh mục hình}
-    \renewcommand{\listtablename}{Danh mục bảng}
-}
 
 % =========================================================
 % FONT
@@ -21,7 +14,7 @@
 \usepackage{lmodern}
 
 % =========================================================
-% KHỔ GIẤY VÀ LỀ
+% PAPER AND MARGINS
 % =========================================================
 \usepackage{geometry}
 \geometry{
@@ -36,7 +29,7 @@
 }
 
 % =========================================================
-% GIÃN DÒNG VÀ ĐOẠN VĂN
+% LINE SPACING AND PARAGRAPHS
 % =========================================================
 \usepackage{setspace}
 \onehalfspacing
@@ -48,7 +41,7 @@
 \usepackage{ragged2e}
 
 % =========================================================
-% HEADER VÀ FOOTER
+% HEADER AND FOOTER
 % =========================================================
 \usepackage{fancyhdr}
 
@@ -56,21 +49,21 @@
     \fancyhf{}
 
     % HEADER
-    \fancyhead[L]{\small Đồ án môn Mạng máy tính}
+    \fancyhead[L]{\small Computer Networking Project}
     \fancyhead[R]{\small LAN Chat \& File Sharing}
 
     % FOOTER
     \fancyfoot[C]{\thepage}
 
-    % Đường kẻ dưới header
+    % Rule below the header
     \renewcommand{\headrulewidth}{0.4pt}
 
-    % Không có đường kẻ footer
+    % No rule above the footer
     \renewcommand{\footrulewidth}{0pt}
 }
 
 % =========================================================
-% FORMAT TIÊU ĐỀ
+% HEADING FORMATS
 % =========================================================
 \usepackage{titlesec}
 
@@ -111,7 +104,7 @@
     {5pt}
 
 % PARAGRAPH
-% Vì báo cáo đang dùng rất nhiều \paragraph{}
+% Run-in paragraph headings
 \titleformat{\paragraph}[block]
     {\normalfont\bfseries\fontsize{12}{15}\selectfont}
     {}
@@ -124,7 +117,7 @@
     {4pt}
 
 % =========================================================
-% CAPTION HÌNH VÀ BẢNG
+% FIGURE AND TABLE CAPTIONS
 % =========================================================
 \usepackage{caption}
 
@@ -136,7 +129,7 @@
 }
 
 % =========================================================
-% CÁC PACKAGE CỦA FILE CŨ
+% ADDITIONAL PACKAGES
 % =========================================================
 \usepackage{hyperref}
 \usepackage{enumitem}
@@ -160,7 +153,7 @@
 }
 
 % =========================================================
-% KHOẢNG CÁCH HÌNH / BẢNG
+% FLOAT SPACING
 % =========================================================
 \setlength{\textfloatsep}{12pt}
 \setlength{\floatsep}{10pt}
@@ -185,7 +178,7 @@
 }
 
 % =========================================================
-% LỆNH CHÈN HÌNH
+% IMAGE HELPER
 % =========================================================
 \newcommand{\reportimage}[3]{%
     \begin{figure}[H]
@@ -198,7 +191,7 @@
 
 
 % =========================================================
-% BỔ SUNG CHO ĐỒ ÁN LAN CHAT
+% LAN CHAT PROJECT ADDITIONS
 % =========================================================
 \hypersetup{hidelinks}
 \lstdefinestyle{py}{
@@ -231,4 +224,4 @@
 \newcommand{\code}[1]{\texttt{#1}}
 \usetikzlibrary{fit,backgrounds}
 \setlength{\emergencystretch}{3em}
-\AtBeginDocument{\renewcommand{\lstlistingname}{Đoạn mã}}
+\AtBeginDocument{\renewcommand{\lstlistingname}{Listing}}

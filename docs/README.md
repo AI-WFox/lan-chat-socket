@@ -2,7 +2,7 @@
 
 | Path | Content |
 |---|---|
-| `report/LAN_Chat_Report.pdf` | Project report (Vietnamese): architecture, thread model, protocol, testing, Wireshark analysis |
+| `report/LAN_Chat_Report.pdf` | Project report: architecture, thread model, protocol, testing, Wireshark analysis |
 | `report/latex/` | LaTeX source of the report |
 | `captures/lanchat.pcapng` | Wireshark capture of the demo session (open with Wireshark) |
 | `img/wireshark_udp_broadcast.png` | UDP presence broadcast (`udp.port==9999`) |
