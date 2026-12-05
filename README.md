@@ -173,7 +173,7 @@ python -m unittest discover tests -v
 | `tests/test_protocol.py` | frames sent one byte at a time, 500 frames in one `recv()`, streamed file payload, truncated and malformed input, UDP format, name validation |
 | `tests/test_integration.py` | two real processes: discovery, chat both ways, unread counter, 3 MB file while chatting (byte-for-byte check), status change, `/leave` |
 
-The suite runs on Ubuntu and Windows with Python 3.9 and 3.13 on every push.
+The suite runs on Ubuntu and Windows (Python 3.9 to 3.13) on every push.
 
 **Error handling at a glance**
 
