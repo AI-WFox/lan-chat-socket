@@ -51,6 +51,12 @@ class Instance:
             self.proc.wait(5)
         except Exception:
             self.proc.kill()
+            self.proc.wait(5)
+        for stream in (self.proc.stdin, self.proc.stdout):
+            try:
+                stream.close()
+            except Exception:
+                pass
 
 
 class TwoPeersTest(unittest.TestCase):

@@ -126,10 +126,15 @@ class Console:
         return self._read_line_posix()
 
     def _submit(self):
+        """Finish the typed line. Commands stay visible in the history;
+        chat text is erased because the program prints it as "[me] text"."""
         with self.lock:
             line = "".join(self.buffer)
             self.buffer.clear()
-            sys.stdout.write(ERASE_LINE + self._prompt_line())
+            if line.strip().startswith("/"):
+                sys.stdout.write("\n" + self._prompt_line())
+            else:
+                sys.stdout.write(ERASE_LINE + self._prompt_line())
             sys.stdout.flush()
         return line
 

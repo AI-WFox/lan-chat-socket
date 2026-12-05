@@ -167,7 +167,7 @@ core/discovery.py     UDP broadcaster and listener, online list
 core/app.py           TCP chat, file transfer, command handling
 core/console.py       input line that survives incoming messages
 tests/                unit tests (framing) and an end-to-end test
-docs/                 report and Wireshark captures
+docs/                 report, Wireshark capture and screenshots
 ```
 
 ## Testing

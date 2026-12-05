@@ -511,6 +511,14 @@ class App:
             if sock is not None:
                 P.shutdown_quietly(sock)
 
+    @staticmethod
+    def _display_path(p):
+        try:
+            rel = os.path.relpath(p)
+        except ValueError:          # different drive on Windows
+            return p
+        return p if rel.startswith("..") else rel
+
     def _unique_path(self, filename):
         os.makedirs(self.downloads, exist_ok=True)
         base, ext = os.path.splitext(filename)
@@ -551,7 +559,8 @@ class App:
             os.replace(part_path, final_path)
             part_path = None
             sock.sendall(P.encode_frame(P.T_FILE_OK))
-            self.console.info("Received %s from %s -> %s" % (filename, peer_name, final_path))
+            self.console.info("Received %s from %s -> %s"
+                              % (filename, peer_name, self._display_path(final_path)))
         except (P.ConnectionClosed, P.ProtocolError, OSError) as e:
             reason = "transfer interrupted" if isinstance(e, P.ConnectionClosed) else str(e)
             self.console.error("Receiving file from %s failed: %s" % (peer_name, reason))
