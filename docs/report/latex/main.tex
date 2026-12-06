@@ -96,41 +96,29 @@ This project was completed individually by \textbf{Phạm Khánh Tâm} (student 
 
 \begin{table}[H]
     \centering
-    \caption{Completion against the grading criteria}
+    \caption{Completion against the grading rubric of the brief}
     \label{tab:completion}
-    \renewcommand{\arraystretch}{1.3}
+    \renewcommand{\arraystretch}{1.2}
     \small
-    \begin{tabularx}{\textwidth}{|p{4.6cm}|X|>{\centering\arraybackslash}p{1.6cm}|}
+    \begin{tabularx}{\textwidth}{|p{4.4cm}|X|>{\centering\arraybackslash}p{1.4cm}|}
         \hline
         \textbf{Criterion (weight)} & \textbf{Implementation} & \textbf{Status} \\
         \hline
-        UDP discovery, online list, status (15\%) &
-        Broadcast every 3~s, peers silent for 10~s are dropped, online/offline notices, \code{/status online|away} &
-        100\% \\
+        UDP discovery, online list, status (15\%) & Broadcast every 3~s, peers silent for 10~s dropped, online/offline notices, \code{/status online|away} & Done \\
         \hline
-        TCP chat with multiple peers (20\%) &
-        Send/receive at any time, parallel conversations, unread counters &
-        100\% \\
+        TCP chat, any time, multiple peers (20\%) & Parallel conversations, messages shown at once or queued with an unread counter & Done \\
         \hline
-        File transfer with progress (15\%) &
-        Dedicated connection and thread per file, percentage display, \code{FILE\_OK} acknowledgement, saved to \code{downloads/} &
-        100\% \\
+        File transfer with progress (15\%) & Own connection and thread per file, percentage, \code{FILE\_OK} acknowledgement, \code{downloads/} & Done \\
         \hline
-        Console UI without broken lines (15\%) &
-        Key-by-key input, input line redrawn with \code{\textbackslash r\textbackslash 033[K} under a screen lock &
-        100\% \\
+        Console UI not broken by incoming messages (15\%) & Key-by-key input, input line redrawn with \code{\textbackslash r\textbackslash 033[K} under a screen lock & Done \\
         \hline
-        Protocol design and framing (10\%) &
-        One-line header whose last field is the payload length; reads loop until all bytes arrive &
-        100\% \\
+        Protocol design and framing (10\%) & One-line header ending in the payload length; reads loop until all bytes arrive & Done \\
         \hline
-        Error handling and stability (10\%) &
-        Disconnects, offline peers, missing files, interrupted transfers, invalid commands &
-        100\% \\
+        Error handling and stability (10\%) & Disconnects, offline peers, missing files, interrupted transfers, invalid commands (Table~\ref{tab:errors}) & Done \\
         \hline
-        Report, Wireshark, demo (15\%) &
-        This report, UDP broadcast and three-way handshake captures, demo script &
-        100\% \\
+        Report (10\%) & This report, with Wireshark analysis of the UDP broadcast and the TCP handshake & Done \\
+        \hline
+        Demo and code quality (5\%) & Standard library only, 11 automated tests run by CI on Ubuntu and Windows & Done \\
         \hline
     \end{tabularx}
 \end{table}
@@ -216,7 +204,34 @@ Each peer owns a UDP socket bound to the shared discovery port 9999 and a listen
     \label{fig:architecture}
 \end{figure}
 
-Every operation that can block runs in its own thread \cite{pythreading}: the main thread reads the keyboard; one thread broadcasts HELLO over UDP every 3 seconds; one thread listens on UDP, updates the online list and drops peers that have been silent for 10 seconds; one thread runs \code{accept()} for new TCP connections; each connection has a receiver thread; and each outgoing file has a sender thread. Shared state (the peer list, connections, unread queues, active transfers) is protected by locks; each connection has a \code{send\_lock} so that bytes of two frames never interleave, and \code{Console.lock} serialises all screen output. Locks are held only while copying or updating data, never during network calls, so no deadlock can occur.
+Every operation that can block runs in its own thread (Table~\ref{tab:threads}) \cite{pythreading}, so none of them can freeze the others.
+
+\begin{table}[H]
+    \centering
+    \caption{Thread model}
+    \label{tab:threads}
+    \renewcommand{\arraystretch}{1.15}
+    \small
+    \begin{tabularx}{\textwidth}{|p{3.9cm}|p{3.6cm}|X|}
+        \hline
+        \textbf{Thread} & \textbf{Waits for} & \textbf{Responsibility} \\
+        \hline
+        Main & Keyboard & Read input, run commands, send messages \\
+        \hline
+        UDP broadcaster & 3~s timer or \code{/status} & Send \code{HELLO} with name, TCP port, status \\
+        \hline
+        UDP listener & Datagrams (1~s timeout) & Update the online list, drop peers silent for 10~s \\
+        \hline
+        TCP acceptor & New connections & Start a receiver thread per connection \\
+        \hline
+        TCP receiver (one per connection) & That connection's socket & Chat: show or queue messages. File: save the file \\
+        \hline
+        File sender (one per transfer) & -- & Send a file on its own connection \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+Shared state (the peer list, connections, unread queues, active transfers) is protected by locks; each connection has a \code{send\_lock} so that bytes of two frames never interleave, and \code{Console.lock} serialises all screen output. Locks are held only while copying or updating data, never during network calls, so no deadlock can occur.
 
 % =========================================================
 \section{APPLICATION PROTOCOL DESIGN}
@@ -224,10 +239,12 @@ Every operation that can block runs in its own thread \cite{pythreading}: the ma
 
 \subsection{Discovery messages over UDP}
 
+\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[style=wire]
 HELLO|<name>|<tcp_port>|<status>|<instance_id>     every 3 s
 BYE|<name>|<tcp_port>|<instance_id>                once, on /quit
 \end{lstlisting}
+\end{minipage}
 
 The receiver takes the sender's IP address from \code{recvfrom()} and the TCP port from the message. \code{instance\_id} is a random string generated at start-up; it lets a peer ignore its own broadcasts and tell apart two users with the same name. A peer that stays silent for 10 seconds is removed from the list, and \code{BYE} removes it immediately on a normal exit. Malformed datagrams are ignored.
 
@@ -236,9 +253,11 @@ The receiver takes the sender's IP address from \code{recvfrom()} and the TCP po
 
 Each frame consists of one header line terminated by \code{\textbackslash n}; the last header field is the length of the payload that follows:
 
+\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[style=wire]
 <TYPE>|<arg1>|...|<argN>|<payload_length>\n<payload bytes>
 \end{lstlisting}
+\end{minipage}
 
 \begin{table}[H]
     \centering
@@ -351,7 +370,7 @@ The \code{FrameReader} class keeps an internal buffer: it calls \code{recv()} un
 
 The automated suite (\code{python -m unittest discover tests}) contains 10 tests of the framing and UDP formats (frames split into single bytes, 500 frames in one \code{recv()}, truncated payloads, bad headers, garbage datagrams) and one end-to-end test that runs two real processes: discovery, two-way chat, and a 3~MB file sent during a chat and compared byte for byte. All 11 tests pass, and GitHub Actions reruns them on Ubuntu and Windows after every change.
 
-Manual tests (all passed): on a Windows~11 laptop (Wi-Fi, 192.168.115.102/24, Python~3.12), two peers, Quan on TCP port 5000 and Minh on port 5001, discovered each other over the real Wi-Fi network and ran \code{/list}, chat, a 2~MB file transfer (received file identical byte for byte), \code{/status away} and \code{/leave} (Figure~\ref{fig:demo}). On Linux: three processes with \code{-{}-local} picked ports 5000--5002 automatically; typing while messages arrived kept the typed text; \code{kill -9} on a peer removed it after 10 seconds; killing the sender during a 760~MB transfer made the receiver report the error and delete the \code{.part} file.
+Manual tests (all passed): on a Windows~11 laptop (Wi-Fi, 192.168.115.102/24, Python~3.12), two peers, Quan on TCP port 5000 and Minh on port 5001, discovered each other over the real Wi-Fi network and ran \code{/list}, chat, a 2~MB file transfer (received file identical byte for byte), \code{/status away} and \code{/leave} (Figure~\ref{fig:demo}); in two \code{-{}-local} console windows on the same laptop, a half-typed line stayed intact while messages arrived. On Linux: three processes with \code{-{}-local} picked ports 5000--5002 automatically; \code{kill -9} on a peer removed it after 10 seconds; killing the sender during a 760~MB transfer made the receiver report the error and delete the \code{.part} file.
 
 \begin{figure}[H]
     \centering

@@ -309,6 +309,10 @@ class App:
         if conn is None:
             self.console.error("No open chat. Use /chat <name> first (or /help).")
             return
+        if len(text.encode("utf-8")) > P.MAX_MESSAGE:
+            self.console.error("Message too long (max %d KB). Send it as a file instead."
+                               % (P.MAX_MESSAGE // 1024))
+            return
         try:
             conn.send(P.encode_msg(text))
         except OSError as e:
@@ -541,10 +545,11 @@ class App:
             filename = os.path.basename(args[0].replace("\\", "/")).strip() or "file"
             if filename in (".", ".."):
                 filename = "file"
-            final_path = self._unique_path(filename)
-            part_path = final_path + ".part"
+            with self.lock:                 # two transfers must not pick the same name
+                final_path = self._unique_path(filename)
+                part_path = final_path + ".part"
+                f = open(part_path, "wb")
             self.console.info("Receiving %s (%s) from %s ..." % (filename, human_size(size), peer_name))
-            f = open(part_path, "wb")
             got = 0
             last_pct = -1
             for chunk in reader.iter_payload(size):
