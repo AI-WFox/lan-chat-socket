@@ -212,7 +212,7 @@ Every operation that can block runs in its own thread (Table~\ref{tab:threads}) 
     \label{tab:threads}
     \renewcommand{\arraystretch}{1.15}
     \small
-    \begin{tabularx}{\textwidth}{|p{3.9cm}|p{3.6cm}|X|}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}X|}
         \hline
         \textbf{Thread} & \textbf{Waits for} & \textbf{Responsibility} \\
         \hline
@@ -239,12 +239,12 @@ Shared state (the peer list, connections, unread queues, active transfers) is pr
 
 \subsection{Discovery messages over UDP}
 
-\noindent\begin{minipage}{\linewidth}
+\par\vspace{6pt}\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[style=wire]
 HELLO|<name>|<tcp_port>|<status>|<instance_id>     every 3 s
 BYE|<name>|<tcp_port>|<instance_id>                once, on /quit
 \end{lstlisting}
-\end{minipage}
+\end{minipage}\par\vspace{6pt}
 
 The receiver takes the sender's IP address from \code{recvfrom()} and the TCP port from the message. \code{instance\_id} is a random string generated at start-up; it lets a peer ignore its own broadcasts and tell apart two users with the same name. A peer that stays silent for 10 seconds is removed from the list, and \code{BYE} removes it immediately on a normal exit. Malformed datagrams are ignored.
 
@@ -253,11 +253,11 @@ The receiver takes the sender's IP address from \code{recvfrom()} and the TCP po
 
 Each frame consists of one header line terminated by \code{\textbackslash n}; the last header field is the length of the payload that follows:
 
-\noindent\begin{minipage}{\linewidth}
+\par\vspace{6pt}\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[style=wire]
 <TYPE>|<arg1>|...|<argN>|<payload_length>\n<payload bytes>
 \end{lstlisting}
-\end{minipage}
+\end{minipage}\par\vspace{6pt}
 
 \begin{table}[H]
     \centering
@@ -328,7 +328,7 @@ The \code{FrameReader} class keeps an internal buffer: it calls \code{recv()} un
 \section{IMPLEMENTATION DETAILS}
 % =========================================================
 
-\textbf{Typing while messages arrive.} Instead of \code{input()}, the program reads keys one at a time into a buffer (\code{msvcrt.getwch()} on Windows; \code{tty.setcbreak()} with an incremental UTF-8 decoder on Linux/macOS), so it always knows what the user has typed. When a message arrives, \code{Console.print()}, under the screen lock, writes \code{\textbackslash r\textbackslash 033[K} to clear the input line \cite{ecma48}, prints the message, then redraws the prompt with the typed text (Figure~\ref{fig:redraw}). Transfer progress is shown in place inside the prompt, for example \code{[send slides.pdf 42\%] > }.
+\textbf{Typing while messages arrive.} Instead of \code{input()}, the program reads keys one at a time into a buffer (\code{msvcrt.getwch()} on Windows; \code{tty.setcbreak()} with an incremental UTF-8 decoder on Linux/macOS), so it always knows what the user has typed. When a message arrives, \code{Console.print()}, under the screen lock, writes \code{\textbackslash r\textbackslash 033[K} to clear the input line \cite{ecma48}, prints the message, then redraws the prompt with the typed text (Figure~\ref{fig:redraw}). Transfer progress is shown in place inside the prompt, for example \code{[send slides.pdf 42\%] >} followed by the text being typed.
 
 \begin{figure}[H]
     \centering
