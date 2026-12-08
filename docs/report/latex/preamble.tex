@@ -1,17 +1,12 @@
 \documentclass[12pt]{article}
 
 % =========================================================
-% LANGUAGE (English text, Vietnamese names need T5 encoding)
+% LANGUAGE AND FONTS (compile with XeLaTeX)
 % =========================================================
-\usepackage[utf8]{inputenc}
-\usepackage[T5]{fontenc}
-\usepackage[vietnamese,english]{babel}
-
-
-% =========================================================
-% FONT
-% =========================================================
-\usepackage{lmodern}
+\usepackage{fontspec}
+\usepackage[english]{babel}
+\setmainfont{TeX Gyre Termes}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
 
 % =========================================================
 % PAPER AND MARGINS
@@ -33,100 +28,47 @@
 % =========================================================
 \usepackage{setspace}
 \onehalfspacing
-
 \usepackage{indentfirst}
 \setlength{\parindent}{1.25cm}
 \setlength{\parskip}{0pt}
-
 \usepackage{ragged2e}
 
 % =========================================================
 % HEADER AND FOOTER
 % =========================================================
 \usepackage{fancyhdr}
-
 \fancypagestyle{reportstyle}{
     \fancyhf{}
-
-    % HEADER
     \fancyhead[L]{\small Computer Networking Project}
-    \fancyhead[R]{\small LAN Chat \& File Sharing}
-
-    % FOOTER
+    \fancyhead[R]{\small \ReportShortTitle}
     \fancyfoot[C]{\thepage}
-
-    % Rule below the header
     \renewcommand{\headrulewidth}{0.4pt}
-
-    % No rule above the footer
     \renewcommand{\footrulewidth}{0pt}
 }
 
 % =========================================================
-% HEADING FORMATS
+% HEADINGS
 % =========================================================
 \usepackage{titlesec}
-
-% SECTION
-\titleformat{\section}
-    {\normalfont\bfseries\fontsize{14}{17}\selectfont}
-    {\thesection.}
-    {0.6em}
-    {}
-
-\titlespacing*{\section}
-    {0pt}
-    {18pt}
-    {10pt}
-
-% SUBSECTION
-\titleformat{\subsection}
-    {\normalfont\bfseries\fontsize{13}{16}\selectfont}
-    {\thesubsection}
-    {0.6em}
-    {}
-
-\titlespacing*{\subsection}
-    {0pt}
-    {14pt}
-    {6pt}
-
-% SUBSUBSECTION
-\titleformat{\subsubsection}
-    {\normalfont\bfseries\fontsize{12}{15}\selectfont}
-    {\thesubsubsection}
-    {0.6em}
-    {}
-
-\titlespacing*{\subsubsection}
-    {0pt}
-    {12pt}
-    {5pt}
-
-% PARAGRAPH
-% Run-in paragraph headings
-\titleformat{\paragraph}[block]
-    {\normalfont\bfseries\fontsize{12}{15}\selectfont}
-    {}
-    {0pt}
-    {}
-
-\titlespacing*{\paragraph}
-    {0pt}
-    {10pt}
-    {4pt}
+\titleformat{\section}{\normalfont\bfseries\fontsize{14}{17}\selectfont}{\thesection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{18pt}{10pt}
+\titleformat{\subsection}{\normalfont\bfseries\fontsize{13}{16}\selectfont}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+\titleformat{\subsubsection}{\normalfont\bfseries\fontsize{12}{15}\selectfont}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\subsubsection}{0pt}{12pt}{5pt}
+\titleformat{\paragraph}[block]{\normalfont\bfseries\fontsize{12}{15}\selectfont}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{10pt}{4pt}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
 
 % =========================================================
-% FIGURE AND TABLE CAPTIONS
+% CAPTIONS (tables: caption above; figures: caption below)
 % =========================================================
 \usepackage{caption}
-
-\captionsetup{
-    font=small,
-    labelfont=bf,
-    justification=centering,
-    skip=6pt
-}
+\captionsetup{font=small, labelfont=bf, justification=centering, skip=6pt}
+\usepackage{chngcntr}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
 
 % =========================================================
 % ADDITIONAL PACKAGES
@@ -134,95 +76,56 @@
 \usepackage{hyperref}
 \usepackage{enumitem}
 \usepackage{tabularx}
-\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{array}
 \usepackage{graphicx}
-\usepackage{listings}
 \usepackage{microtype}
-\usepackage[htt]{hyphenat}
 \usepackage{float}
 \usepackage{amsmath}
 \usepackage{xcolor}
 \usepackage{tikz}
+\usepackage[most]{tcolorbox}
 
-\usetikzlibrary{
-    shapes.geometric,
-    arrows.meta,
-    positioning,
-    shadows,
-    shapes.multipart
+\hypersetup{
+    hidelinks,
+    unicode,
+    pdfauthor={Phạm Khánh Tâm},
+    pdftitle={\ReportPdfTitle},
+    pdfsubject={Computer Networking},
+    pdfcreator={LaTeX}
 }
+
+% Shared colours of note boxes, console boxes and code listings
+\colorlet{boxframe}{black!45}
+\colorlet{boxback}{black!3}
+\newtcolorbox{notebox}{colback=boxback, colframe=boxframe, boxrule=0.4pt, arc=0pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt}
+
+% Upper-case front/back matter titles, as in the section headings
+\addto\captionsenglish{\renewcommand{\contentsname}{CONTENTS}\renewcommand{\refname}{REFERENCES}}
 
 % =========================================================
 % FLOAT SPACING
 % =========================================================
+\setlength{\emergencystretch}{3em}
 \setlength{\textfloatsep}{12pt}
 \setlength{\floatsep}{10pt}
 \setlength{\intextsep}{10pt}
 
 % =========================================================
-% CODE LISTING
+% LAN CHAT REPORT ADDITIONS
 % =========================================================
-\lstset{
-    language={},
-    basicstyle=\ttfamily\small,
-    keywordstyle=\color{blue}\bfseries,
-    stringstyle=\color{red},
-    commentstyle=\color{green!60!black},
-    numbers=left,
-    numberstyle=\tiny\color{gray},
-    stepnumber=1,
-    breaklines=true,
-    frame=single,
-    tabsize=4,
-    showstringspaces=false
-}
-
-% =========================================================
-% IMAGE HELPER
-% =========================================================
-\newcommand{\reportimage}[3]{%
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.95\textwidth]{#1}
-        \caption{#2}
-        \label{#3}
-    \end{figure}
-}
-
-
-% =========================================================
-% LAN CHAT PROJECT ADDITIONS
-% =========================================================
-\hypersetup{hidelinks, unicode, pdfauthor={Phạm Khánh Tâm}, pdftitle={LAN Chat \& File Sharing - Course Project Report}, pdfsubject={Computer Networking}, pdfcreator={LaTeX}}
-\lstdefinestyle{py}{
-    language=Python,
-    morekeywords={self,True,False,None},
-    basicstyle=\ttfamily\footnotesize,
-    keywordstyle=\color{blue!70!black}\bfseries,
-    stringstyle=\color{red!60!black},
-    commentstyle=\color{green!50!black}\itshape,
-    numbers=left,
-    numberstyle=\tiny\color{gray},
-    frame=single,
-    rulecolor=\color{black!30},
-    backgroundcolor=\color{gray!4},
-    xleftmargin=1.5em,
-    framexleftmargin=1.5em,
-    breaklines=true,
-    showstringspaces=false
-}
+\usepackage{listings}
+\usepackage[htt]{hyphenat}
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, shadows, shapes.multipart, fit, backgrounds}
 \lstdefinestyle{wire}{
     basicstyle=\ttfamily\footnotesize,
     numbers=none,
     frame=single,
-    rulecolor=\color{black!30},
-    backgroundcolor=\color{gray!4},
+    rulecolor=\color{boxframe},
+    backgroundcolor=\color{boxback},
     breaklines=true,
     columns=fullflexible,
     keepspaces=true
 }
 \newcommand{\code}[1]{\texttt{#1}}
-\usetikzlibrary{fit,backgrounds}
-\setlength{\emergencystretch}{3em}
-\AtBeginDocument{\renewcommand{\lstlistingname}{Listing}}

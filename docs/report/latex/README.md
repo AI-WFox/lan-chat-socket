@@ -3,10 +3,10 @@
 LaTeX source of `../LAN_Chat_Report.pdf` (English).
 
 ```bash
-pdflatex main.tex
+xelatex main.tex
 bibtex main
-pdflatex main.tex
-pdflatex main.tex
+xelatex main.tex
+xelatex main.tex
 ```
 
-Requires a TeX distribution with `vntex` (T5 font encoding, needed for the Vietnamese names), e.g. TeX Live or MiKTeX.
+Requires a TeX distribution with XeLaTeX and the TeX Gyre Termes and DejaVu Sans Mono fonts, e.g. TeX Live or MiKTeX.
