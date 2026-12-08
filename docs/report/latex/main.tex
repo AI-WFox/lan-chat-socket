@@ -89,11 +89,12 @@ I would like to sincerely thank \textbf{Mr. Lê Ngọc Sơn} and \textbf{Mr. Ngu
     \label{tab:student}
     \renewcommand{\arraystretch}{1.25}
     \small
-    \begin{tabular}{|c|c|l|l|}
+    \begin{tabular}{|c|l|l|}
         \hline
-        \textbf{No.} & \textbf{Student ID} & \textbf{Full name} & \textbf{Email} \\
+        \textbf{Student ID} & \textbf{Full name} & \textbf{Email} \\
         \hline
-        1 & 25127135 & Phạm Khánh Tâm & \begin{tabular}[t]{@{}l@{}}pktam2530@clc.fitus.edu.vn\\ 2512713525@student.hcmus.edu.vn\end{tabular} \\
+        \multirow{2}{*}{25127135} & \multirow{2}{*}{Phạm Khánh Tâm} & pktam2530@clc.fitus.edu.vn \\
+        & & 2512713525@student.hcmus.edu.vn \\
         \hline
     \end{tabular}
 \end{table}
@@ -430,7 +431,7 @@ The session of Figure~\ref{fig:demo} was captured with Wireshark~5.0 \cite{wires
 
 The exchange happens inside \code{connect()} and \code{accept()}. It is followed by the frame \code{HELLO|Quan|5000|chat|0} (23 bytes, frame 28) and Minh's \code{HELLO|Minh|5001|chat|0} (frame 30). The file transfer has its own connection and handshake (frames 48--50, port 54497). On \code{/leave}, \code{BYE|0} (6 bytes, frame 177) is sent and both sides close with FIN (frames 179--182).
 
-\begin{figure}[H]
+\begin{figure}[!tbp]
     \centering
     \includegraphics[width=\textwidth]{assets/wireshark_tcp_msg.png}
     \caption{An \code{MSG} frame inside the payload of a TCP segment (frame 36)}
@@ -470,6 +471,6 @@ The exchange happens inside \code{connect()} and \code{accept()}. It is followed
 
 \addcontentsline{toc}{section}{REFERENCES}
 \bibliographystyle{splncs04}
-\bibliography{mybibliography}
+{\small\setstretch{1.2}\bibliography{mybibliography}}
 
 \end{document}
