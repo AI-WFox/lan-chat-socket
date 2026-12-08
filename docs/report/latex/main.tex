@@ -317,12 +317,12 @@ The \code{FrameReader} class keeps an internal buffer: it calls \code{recv()} un
         \draw[msg, draw=green!50!black] (\xa,-4.6) -- node[lbl, above]{ACK} (\xb,-4.6);
         \draw[msg, draw=green!50!black] (\xa,-5.4) -- node[lbl, above]{HELLO|Quan|5000|chat|0} (\xb,-5.4);
         \draw[msg, draw=green!50!black] (\xb,-6.1) -- node[lbl, above]{HELLO|Minh|5001|chat|0} (\xa,-6.1);
-        \draw[msg, draw=green!50!black] (\xa,-6.9) -- node[lbl, above]{MSG|36 ``Hi Minh, are you ready for the demo?''} (\xb,-6.9);
-        \draw[msg, draw=green!50!black] (\xb,-7.6) -- node[lbl, above]{MSG|23 ``Yes!\ Send me the slides''} (\xa,-7.6);
+        \draw[msg, draw=green!50!black] (\xa,-6.9) -- node[lbl, above]{MSG|36 "Hi Minh, are you ready for the demo?"} (\xb,-6.9);
+        \draw[msg, draw=green!50!black] (\xb,-7.6) -- node[lbl, above]{MSG|23 "Yes!\ Send me the slides"} (\xa,-7.6);
         \node[note, anchor=east] at (\xa-0.15,-8.3) {/send slides.pdf};
         \draw[msg, draw=blue!70!black] (\xa,-9.0) -- node[lbl, above]{3-way handshake, HELLO|Quan|5000|file|0} (\xb,-9.0);
         \draw[msg, draw=blue!70!black] (\xa,-9.8) -- node[lbl, above]{FILE|slides.pdf|2097152 + 2\,097\,152 bytes} (\xb,-9.8);
-        \draw[msg, draw=green!50!black] (\xa,-10.6) -- node[lbl, above]{MSG|12 ``I check that'' (during the transfer)} (\xb,-10.6);
+        \draw[msg, draw=green!50!black] (\xa,-10.6) -- node[lbl, above]{MSG|12 "I check that" (during the transfer)} (\xb,-10.6);
         \draw[msg, draw=blue!70!black] (\xb,-11.4) -- node[lbl, above]{FILE\_OK|0} (\xa,-11.4);
         \draw[msg, draw=orange!80!black, dashed] (\xb,-12.2) -- node[lbl, above, text=orange!70!black]{HELLO|Minh|5001|away|6e2d2b1e} (\xa,-12.2);
         \node[note, anchor=east] at (\xa-0.15,-12.9) {/leave};
